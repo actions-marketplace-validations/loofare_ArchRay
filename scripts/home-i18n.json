@@ -207,7 +207,7 @@
         "cls": ""
       }
     ],
-    "receiptFoot": "Also available monthly ($9/mo Pro · $29/mo Team)<br />Secure Stripe billing · Manage or cancel anytime",
+    "receiptFoot": "1-Year Pass: one-time · no auto-renewal · Card & WeChat Pay<br />Monthly also available ($9/mo Pro · $29/mo Team)",
     "receiptThanks": "ZERO SOURCE UPLOAD",
     "receiptCta": "Choose a plan →",
     "faqLabel": "FAQ",
@@ -459,7 +459,7 @@
         "cls": ""
       }
     ],
-    "receiptFoot": "亦支持按月订阅（Pro $9/月 · Team $29/月）<br />Stripe 安全结算 · 随时自主取消",
+    "receiptFoot": "年付为一次性「一年通行证」· 不自动续费 · 支持微信支付与银行卡<br />亦支持按月订阅（Pro $9/月 · Team $29/月）",
     "receiptThanks": "ZERO SOURCE UPLOAD",
     "receiptCta": "立即选择套餐 →",
     "faqLabel": "常见问题",
@@ -711,7 +711,7 @@
         "cls": ""
       }
     ],
-    "receiptFoot": "月額プランあり（Pro $9/月 · Team $29/月）<br />Stripe 安全決済 · いつでも解約可能",
+    "receiptFoot": "年額は買い切り1年パス（自動更新なし・カード／WeChat Pay 対応）<br />月額プランあり（Pro $9/月 · Team $29/月）",
     "receiptThanks": "ZERO SOURCE UPLOAD",
     "receiptCta": "プランを選ぶ →",
     "faqLabel": "よくある質問",
@@ -963,7 +963,7 @@
         "cls": ""
       }
     ],
-    "receiptFoot": "월간 구독 가능 (Pro $9/월 · Team $29/월)<br />Stripe 안전 결제 · 언제든 취소 가능",
+    "receiptFoot": "연간은 1회 결제 1년 패스 (자동 갱신 없음 · 카드/WeChat Pay)<br />월간 구독 가능 (Pro $9/월 · Team $29/월)",
     "receiptThanks": "ZERO SOURCE UPLOAD",
     "receiptCta": "플랜 선택하기 →",
     "faqLabel": "자주 묻는 질문",
@@ -1215,7 +1215,7 @@
         "cls": ""
       }
     ],
-    "receiptFoot": "Auch monatlich verfügbar ($9/Mo Pro · $29/Mo Team)<br />Sichere Stripe-Zahlung · Jederzeit kündbar",
+    "receiptFoot": "1-Jahres-Pass: Einmalzahlung ohne Auto-Verlängerung (Karte & WeChat Pay)<br />Auch monatlich verfügbar ($9/Mo Pro · $29/Mo Team)",
     "receiptThanks": "ZERO SOURCE UPLOAD",
     "receiptCta": "Plan wählen →",
     "faqLabel": "FAQ",
@@ -1467,7 +1467,7 @@
         "cls": ""
       }
     ],
-    "receiptFoot": "También disponible mensual ($9/mes Pro · $29/mes Team)<br />Facturación segura con Stripe · Cancela cuando quieras",
+    "receiptFoot": "Pase de 1 año: pago único sin renovación automática (Tarjeta y WeChat Pay)<br />También mensual ($9/mes Pro · $29/mes Team)",
     "receiptThanks": "ZERO SOURCE UPLOAD",
     "receiptCta": "Elegir un plan →",
     "faqLabel": "Preguntas frecuentes",
