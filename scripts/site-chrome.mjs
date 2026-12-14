@@ -4,7 +4,7 @@
  * version invalidates every generated surface.
  */
 export const ORIGIN = 'https://archray.dev';
-export const ASSET_VER = '077';
+export const ASSET_VER = '078';
 
 export const STRIPE_PORTAL = 'https://billing.stripe.com/p/login/14A4gAg8e1qR3Ur43Ib7y00';
 
@@ -17,6 +17,8 @@ export const LANGS = {
     skip: 'Skip to content',
     footer: 'MIT Open-Source · 3D/2D Architecture Maps, Health Scores & Security Guard',
     footerSub: 'Local CLI & viewer run 100% offline · Cloud Guard & Playbooks via Pro',
+    ecoPrefix: 'Companion tool: ',
+    ecoNote: ' (Day 0 architecture advisor before AI writes code)',
     madeBy: 'Made by',
     feed: 'Feed', homeLabel: 'Home', guidesLabel: 'Guides', compareLabel: 'Compare', changelogLabel: 'Changelog',
     advisoriesLabel: 'Advisories', proLabel: 'Pro', demoLabel: 'Live Demo',
@@ -30,6 +32,8 @@ export const LANGS = {
     skip: '跳到正文',
     footer: 'MIT 开源项目 · 3D/2D 架构可视化、健康度评分与第三方漏洞诊断',
     footerSub: '本地 CLI 与视图 100% 离线运行 · 云端持续巡检与修复包由 Pro 提供',
+    ecoPrefix: '同系列工具：',
+    ecoNote: '（AI 写代码前的 Day 0 架构顾问与可维护性守则 MCP）',
     madeBy: '作者',
     feed: 'Atom 订阅', homeLabel: '首页', guidesLabel: '指南', compareLabel: '对比', changelogLabel: '更新日志',
     advisoriesLabel: '安全情报', proLabel: '商用方案', demoLabel: '全屏沙盒',
@@ -43,6 +47,8 @@ export const LANGS = {
     skip: '本文へ移動',
     footer: 'MIT オープンソース · 3D/2D アーキテクチャ可視化・健全性評価・依存脆弱性診断',
     footerSub: 'ローカル CLI は 100% オフライン · クラウド継続監視は Pro で提供',
+    ecoPrefix: '姉妹ツール: ',
+    ecoNote: '（AI 実装前の Day 0 アーキテクチャ設計顧問 MCP）',
     madeBy: '作者',
     feed: 'フィード', homeLabel: 'ホーム', guidesLabel: 'ガイド', compareLabel: '比較', changelogLabel: '変更履歴',
     advisoriesLabel: 'セキュリティ情報', proLabel: '商用プラン', demoLabel: 'ライブデモ',
@@ -56,6 +62,8 @@ export const LANGS = {
     skip: '본문으로 건너뛰기',
     footer: 'MIT 오픈 소스 · 3D/2D 아키텍처 맵, 헬스 점수 및 서드파티 보안 진단',
     footerSub: '로컬 CLI는 100% 오프라인 실행 · 클라우드 지속 가드는 Pro 제공',
+    ecoPrefix: '패밀리 도구: ',
+    ecoNote: ' (AI 코딩 전 Day 0 아키텍처 어드바이저 MCP)',
     madeBy: '제작',
     feed: '피드', homeLabel: '홈', guidesLabel: '가이드', compareLabel: '비교', changelogLabel: '변경 내역',
     advisoriesLabel: '보안 인텔리전스', proLabel: '상용 플랜', demoLabel: '라이브 데모',
@@ -69,6 +77,8 @@ export const LANGS = {
     skip: 'Zum Inhalt springen',
     footer: 'MIT Open Source · 3D/2D Architekturkarten, Health Score & Dependency-Sicherheit',
     footerSub: 'Lokale CLI läuft 100 % offline · Cloud-Guard & Playbooks über Pro',
+    ecoPrefix: 'Partner-Tool: ',
+    ecoNote: ' (Day-0 Architekturberater-MCP vor dem ersten KI-Code)',
     madeBy: 'Entwickelt von',
     feed: 'Feed', homeLabel: 'Start', guidesLabel: 'Leitfäden', compareLabel: 'Vergleich', changelogLabel: 'Changelog',
     advisoriesLabel: 'Sicherheitslage', proLabel: 'Pro', demoLabel: 'Live-Demo',
@@ -82,6 +92,8 @@ export const LANGS = {
     skip: 'Ir al contenido',
     footer: 'MIT Código Abierto · Mapas 3D/2D, Health Score y Guardia de Dependencias',
     footerSub: 'La CLI local funciona 100 % offline · Vigilancia continua vía Pro',
+    ecoPrefix: 'Herramienta hermana: ',
+    ecoNote: ' (asesor de arquitectura Day 0 MCP antes del código IA)',
     madeBy: 'Creado por',
     feed: 'Feed', homeLabel: 'Inicio', guidesLabel: 'Guías', compareLabel: 'Comparar', changelogLabel: 'Cambios',
     advisoriesLabel: 'Avisos', proLabel: 'Pro', demoLabel: 'Demo en vivo',
@@ -317,7 +329,7 @@ export function footer(value = {}) {
         <a href="mailto:pro@archray.dev">pro@archray.dev</a>
       </nav>
       <span class="footer-copy">${meta.madeBy} <a class="maker" href="https://davidyin.dev" target="_blank" rel="author noopener noreferrer">David Yin</a> · ${meta.footer}</span>
-      <span class="footer-fn">${meta.footerSub}</span>
+      <span class="footer-fn">${meta.footerSub} · ${meta.ecoPrefix}<a class="eco-link" href="https://initarch.com/" target="_blank" rel="noopener">InitArch</a>${meta.ecoNote}</span>
     </div>
   </footer>
   <script src="/guides.js?v=${ASSET_VER}" defer></script>

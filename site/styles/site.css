@@ -444,6 +444,18 @@ code:not(pre code) { overflow-wrap: anywhere; word-break: break-word; }
   font-size: 13px;
 }
 
+.footer-fn .eco-link {
+  color: var(--ink-strong);
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 1.5px solid var(--line-strong);
+}
+
+.footer-fn .eco-link:hover {
+  color: var(--tomato-ink);
+  border-bottom-color: var(--tomato);
+}
+
 /* ---- Share Modal ---- */
 .page-share-backdrop {
   position: fixed;
