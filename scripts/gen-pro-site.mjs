@@ -462,24 +462,25 @@ const LEGAL_PAGES = [
   },
   {
     slug: 'refund',
+    updated: '2026-12-15',
     en: {
       title: 'Refund Policy · 14-Day Money-Back Guarantee · ArchRay',
-      description: 'ArchRay Security Guard 14-day no-questions-asked refund policy for Pro and Team monthly and annual subscriptions purchased via Stripe.',
+      description: 'ArchRay Security Guard 14-day no-questions-asked refund policy for Pro and Team one-time 1-Year Passes and monthly subscriptions via Stripe.',
       h1: 'Refund Policy',
       sections: [
-        ['1. 14-Day No-Questions-Asked Refund', 'If ArchRay Security Guard Pro or Team does not fit your workflow, email pro@archray.dev within 14 calendar days of your initial charge or annual renewal and we will issue a full 100% refund back to your original payment method via Stripe.'],
-        ['2. How to Request a Refund', 'Send a short message to pro@archray.dev from the email address used at checkout (or include your Stripe receipt number). Most refunds are processed within 2 business days; Stripe typically reflects the credit on your card within 5–10 business days.'],
-        ['3. Self-Serve Cancellation', 'To stop future renewals at any time without emailing support, open the Stripe Customer Portal and click Cancel subscription. Your plan stays active through the end of the already-paid period.'],
+        ['1. 14-Day No-Questions-Asked Refund', 'If ArchRay Security Guard Pro or Team does not fit your workflow, email pro@archray.dev within 14 calendar days of purchasing a one-time 1-Year Pass (no auto-renewal) or your initial monthly subscription charge, and we will issue a full 100% refund back to your original payment method via Stripe.'],
+        ['2. How to Request a Refund', 'Send a short message to pro@archray.dev from the email address used at checkout (or include your Stripe receipt number). Most refunds are processed within 2 business days; Stripe typically reflects the credit on your card or payment method within 5–10 business days.'],
+        ['3. 1-Year Pass & Monthly Self-Serve Cancellation', '1-Year Passes ($49 Pro / $249 Team) are one-time 365-day payments and never auto-renew (purchasing again with the same email stacks +365 days). For monthly subscriptions, open the Stripe Customer Portal and click Cancel subscription anytime to stop future renewals; your plan stays active through the end of the already-paid period.'],
       ],
     },
     zh: {
       title: '退款政策 · 14 天无理由退款保障 · ArchRay',
-      description: 'ArchRay Security Guard Pro 与 Team 订阅的 14 天无理由全额退款政策与自助取消说明。',
+      description: 'ArchRay Security Guard Pro 与 Team 一年通行证（一次性不自动续费）及月付订阅的 14 天无理由全额退款政策与自助取消说明。',
       h1: '退款政策',
       sections: [
-        ['1. 14 天无理由全额退款', '首次订阅或年付续费后的 14 个自然日内，如果 ArchRay Security Guard Pro 或 Team 未能满足你的预期，只需发邮件至 pro@archray.dev，我们将通过 Stripe 原路退还 100% 款项，不设门槛。'],
-        ['2. 申请方式与到账时效', '请使用下单时填写的邮箱致信 pro@archray.dev（或在邮件中附上 Stripe 收据编号）。我们通常会在 2 个工作日内完成退款操作，原支付渠道一般 5–10 个工作日内到账。'],
-        ['3. 随时自助取消续费', '如仅需关闭下期自动续费，无需联系客服，直接打开 Stripe 客户门户即可一键取消，当期已付费权益会完整保留至周期结束。'],
+        ['1. 14 天无理由全额退款', '购买一次性「一年通行证」（不自动续费）或首次开通月付订阅后的 14 个自然日内，如果 ArchRay Security Guard Pro 或 Team 未能满足你的预期，只需发邮件至 pro@archray.dev，我们将通过 Stripe 原路退还 100% 款项，不设门槛。'],
+        ['2. 申请方式与到账时效', '请使用下单时填写的邮箱致信 pro@archray.dev（或在邮件中附上 Stripe 收据编号）。我们通常会在 2 个工作日内完成退款操作，原支付渠道（银行卡或微信支付）一般 5–10 个工作日内到账。'],
+        ['3. 一年通行证不自动续费与月付自助取消', '「一年通行证」（$49 Pro / $249 Team）为一次性买断 365 天，绝不自动续费（同一邮箱再次购买会自动顺延 365 天）。月付订阅用户如需关闭下期自动续费，无需联系客服，直接打开 Stripe 客户门户即可一键取消，当期已付费权益会完整保留至周期结束。'],
       ],
     },
   },
@@ -492,13 +493,14 @@ function legalUrl(slug, lang) {
 function renderLegalPage(doc, lang) {
   const meta = LANGS[lang];
   const d = doc[lang];
+  const docDate = doc.updated || TODAY;
   const url = legalUrl(doc.slug, lang);
   const legalPair = { en: legalUrl(doc.slug, 'en'), zh: legalUrl(doc.slug, 'zh') };
   const schema = {
     '@context': 'https://schema.org',
     '@graph': [
       { '@type': 'WebSite', '@id': `${ORIGIN}/#website`, url: `${ORIGIN}/`, name: 'ArchRay', inLanguage: ['en', 'zh-CN'] },
-      { '@type': 'WebPage', '@id': `${url}#webpage`, url, name: d.title, description: d.description, inLanguage: meta.code, datePublished: TODAY, dateModified: TODAY, isPartOf: { '@id': `${ORIGIN}/#website` } },
+      { '@type': 'WebPage', '@id': `${url}#webpage`, url, name: d.title, description: d.description, inLanguage: meta.code, datePublished: TODAY, dateModified: docDate, isPartOf: { '@id': `${ORIGIN}/#website` } },
     ],
   };
   const crumb = breadcrumb(meta, [
@@ -513,7 +515,7 @@ ${header({ lang, active: 'pro', pair: legalPair })}
     ${crumb}
     <article class="legal-doc">
       <h1>${esc(d.h1)}</h1>
-      <p class="legal-meta">${lang === 'zh' ? `最后更新：${TODAY} · 联系邮箱：pro@archray.dev` : `Last updated: ${TODAY} · Contact: pro@archray.dev`}</p>
+      <p class="legal-meta">${lang === 'zh' ? `最后更新：${docDate} · 联系邮箱：pro@archray.dev` : `Last updated: ${docDate} · Contact: pro@archray.dev`}</p>
       ${body}
       <p class="plan-billing-note">${lang === 'zh' ? '订阅管理与发票下载：' : 'Manage subscription & invoices: '} <a href="${STRIPE.portal}" target="_blank" rel="noopener noreferrer">${lang === 'zh' ? 'Stripe 客户门户' : 'Stripe Customer Portal'}</a> · <a href="${proPath(lang)}">${lang === 'zh' ? '返回 Pro 方案页' : 'Back to Pro plans'}</a></p>
     </article>
