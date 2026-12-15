@@ -1,0 +1,28 @@
+{
+  "name": "archray-skills",
+  "description": "Official ArchRay local-first 3D/2D codebase architecture visualiser, health scorer, and exposure-aware dependency security audit skill for AI coding agents. Pinned to the verified public commit.",
+  "owner": {
+    "name": "ArchRay",
+    "url": "https://archray.dev"
+  },
+  "plugins": [
+    {
+      "name": "archray",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/loofare/ArchRay.git",
+        "path": "skill",
+        "sha": "3e6dcd432044089ddaa52f10d074e31654eb9a2d"
+      },
+      "description": "Analyzes a repository's real source into an evidence-backed v2 architecture graph (.archray/graph.json) and builds it into an offline, interactive 3D/2D single-file HTML architecture diagram. Use for architecture understanding, codebase visualization, system architecture maps, dependency graphs, layer slicing, replacement/migration planning, or updating/uninstalling ArchRay (架构图, 代码可视化, 依赖关系图); it does not scan source by itself or monitor runtime.",
+      "version": "0.7.1",
+      "author": {
+        "name": "David Yin"
+      },
+      "homepage": "https://archray.dev/guides/local-remote-mcp-setup/",
+      "repository": "https://github.com/loofare/ArchRay",
+      "license": "MIT",
+      "category": "architecture"
+    }
+  ]
+}

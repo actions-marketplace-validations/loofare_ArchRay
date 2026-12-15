@@ -537,7 +537,7 @@ ${guideLines}
 ## Key Facts (v${VERSION})
 
 - **Creator**: David Yin ([davidyin.dev](https://davidyin.dev))
-- **Ecosystem Companion (Day 0 -> Day 2)**: [InitArch](https://initarch.com/) — Pre-build software architecture advisor & maintainability Cookbook MCP before AI writes code; once a codebase matures, pair with ArchRay (\`npx -y @archray/mcp\`) for zero-upload local 3D/2D maps, health scores, and security posture audits (InitArch-generated conventions pre-wire the ArchRay handoff)
+- **Developer Ecosystem (Day 0 -> Day 1 -> Day 2)**: [InitArch](https://initarch.com/) (Day 0 pre-build software architecture advisor & maintainability Cookbook MCP before AI writes code) · [LLMWorth](https://llmworth.com/) (Day 1 LLM API pricing comparison, token cost calculator & coding model benchmarks) · ArchRay (Day 2 zero-upload local 3D/2D maps, health scores, and security guard via \`npx -y @archray/mcp\`)
 - **Repository**: [github.com/loofare/ArchRay](https://github.com/loofare/ArchRay)
 - **License**: MIT (free, zero telemetry, zero cookies)
 - **Requirements**: Node.js 20+, \`curl\`, \`tar\` (Git Bash / WSL supported on Windows)
@@ -578,7 +578,7 @@ ArchRay (${ORIGIN}/) is an open-source (MIT) AI-first software architecture visu
 - **Current Release**: v${VERSION}
 - **License**: MIT Open Source
 - **Author**: David Yin (\`hello@archray.dev\`, \`https://davidyin.dev\`)
-- **Ecosystem Companion (Day 0 -> Day 2)**: [InitArch](https://initarch.com/) — Pre-build software architecture advisor and maintainability Cookbook MCP used before AI writes code; its generated architecture rules include a handoff hook to \`npx -y @archray/mcp\` once the codebase grows and needs zero-upload local health scoring and security posture audits.
+- **Developer Ecosystem (Day 0 -> Day 1 -> Day 2)**: [InitArch](https://initarch.com/) (Day 0 pre-build software architecture advisor & maintainability Cookbook MCP before AI writes code) · [LLMWorth](https://llmworth.com/) (Day 1 LLM API pricing comparison, token cost calculator & coding model benchmarks) · ArchRay (Day 2 zero-upload local 3D/2D maps, health scores, and dependency security audits via \`npx -y @archray/mcp\`).
 - **Official Website**: ${ORIGIN}/ (English default) · ${ORIGIN}/zh/ (Simplified Chinese)
 - **Live Sandbox**: ${ORIGIN}/demo
 - **Published JSON Schemas**: ${ORIGIN}/schema/v2/graph.json · ${ORIGIN}/schema/v2/view.json
@@ -722,7 +722,7 @@ ArchRay（[${ORIGIN}/zh/](${ORIGIN}/zh/)）是一款 MIT 开源的 **AI 优先�
 - **当前最新版本**：v${VERSION}
 - **开源协议**：MIT License（完全免费、零遥测、零 Cookie）
 - **作者**：David Yin（联系邮箱：\`hello@archray.dev\` / \`loofare@gmail.com\`）
-- **同系列开发工具（Day 0 → Day 2 闭环）**：[InitArch](https://initarch.com/) — AI 写代码前的软件架构顾问与可维护性守则（Cookbook）MCP；代码成型长大后再衔接 ArchRay（\`npx -y @archray/mcp\`）做零源码上传的本地架构可视化、健康度评分与安全体检（InitArch 生成的项目守则已预置 ArchRay 接入入口）
+- **同系列开发工具生态（Day 0 → Day 1 → Day 2 闭环）**：[InitArch](https://initarch.com/)（Day 0 编码前软件架构顾问与可维护性守则 MCP）· [LLMWorth](https://llmworth.com/)（Day 1 大模型 API 价格对比、Token 成本核算与编程模型评测）· ArchRay（Day 2 零源码上传的本地 3D/2D 架构可视化、健康度评分与安全卫士 \`npx -y @archray/mcp\`）
 - **官方网站**：[${ORIGIN}/zh/](${ORIGIN}/zh/)（中文） · [${ORIGIN}/](${ORIGIN}/)（英文主站）
 - **在线实机 3D 沙盒**：${ORIGIN}/demo?locale=zh-CN
 - **已发布 JSON Schema**：${ORIGIN}/schema/v2/graph.json · ${ORIGIN}/schema/v2/view.json

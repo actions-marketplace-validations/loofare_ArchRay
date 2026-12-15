@@ -7,7 +7,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { ASSET_VER, ORIGIN, breadcrumb, codeBlock, esc, footer, head, header, jsonLd, LANGS, LANG_ORDER } from './site-chrome.mjs';
+import { ASSET_VER, ORIGIN, PERSON_ID, PERSON_NODE, RELATED_SOFTWARE, breadcrumb, codeBlock, esc, footer, head, header, jsonLd, LANGS, LANG_ORDER } from './site-chrome.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = path.join(ROOT, 'site');
@@ -280,9 +280,9 @@ function graph(lang) {
   return {
     '@context': 'https://schema.org',
     '@graph': [
-      { '@type': 'WebSite', '@id': `${ORIGIN}/#website`, url: `${ORIGIN}/`, name: 'ArchRay', inLanguage: LANG_ORDER.map((l) => LANGS[l].code) },
-      { '@type': 'Person', '@id': `${ORIGIN}/#person`, name: 'David Yin', url: 'https://davidyin.dev', sameAs: ['https://github.com/loofare'] },
-      { '@type': 'SoftwareApplication', '@id': `${ORIGIN}/#software`, name: 'ArchRay', applicationCategory: 'DeveloperApplication', operatingSystem: 'macOS, Linux, Windows', url: `${ORIGIN}/`, author: { '@id': `${ORIGIN}/#person` } },
+      { '@type': 'WebSite', '@id': `${ORIGIN}/#website`, url: `${ORIGIN}/`, name: 'ArchRay', inLanguage: LANG_ORDER.map((l) => LANGS[l].code), publisher: { '@id': PERSON_ID } },
+      PERSON_NODE,
+      { '@type': 'SoftwareApplication', '@id': `${ORIGIN}/#software`, name: 'ArchRay', applicationCategory: 'DeveloperApplication', operatingSystem: 'macOS, Linux, Windows', url: `${ORIGIN}/`, author: { '@id': PERSON_ID }, isRelatedTo: RELATED_SOFTWARE },
       {
         '@type': 'WebPage', '@id': `${url}#webpage`, url, name: t.title, description: t.description,
         inLanguage: LANGS[lang].code, datePublished: TODAY, dateModified: TODAY,

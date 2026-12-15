@@ -1,0 +1,77 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.loofare/archray",
+  "title": "ArchRay",
+  "description": "Local-first 3D/2D codebase architecture visualiser, 0-100 health scorer, and exposure-aware dependency security guard for Claude Code, Cursor, Codex, Antigravity, and Pi. Runs locally with zero source upload and pairs with optional Remote HTTP MCP playbooks.",
+  "version": "0.7.1",
+  "websiteUrl": "https://archray.dev/",
+  "documentationUrl": "https://archray.dev/guides/local-remote-mcp-setup/",
+  "icons": [
+    {
+      "src": "https://archray.dev/favicon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ]
+    }
+  ],
+  "authentication": {
+    "required": false,
+    "optionalBearerFor": [
+      "pro_playbooks",
+      "guard_patrol"
+    ]
+  },
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@archray/mcp",
+      "version": "0.7.1",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.archray.dev/mcp"
+    }
+  ],
+  "capabilities": {
+    "tools": [
+      {
+        "name": "get_architecture",
+        "description": "Read a repository architecture graph (.archray/graph.json or deterministic measured skeleton) with modules, dependencies, source paths and flows."
+      },
+      {
+        "name": "get_impact",
+        "description": "Compute the deterministic blast radius of replacing or changing a module: direct neighbors, transitive upstream callers, contracts and affected user flows."
+      },
+      {
+        "name": "list_structure_issues",
+        "description": "List static architecture health hotspots, coupling findings and low-replaceability lock-in modules backed by repository file evidence."
+      },
+      {
+        "name": "audit_dependencies",
+        "description": "Run an architecture-aware dependency security audit combining lockfiles, exposure triage (P0/P1/P2), EOL middleware checks and bounded AI upgrade prompts."
+      },
+      {
+        "name": "render_diagram",
+        "description": "Build an offline single-file interactive 3D Spatial Atrium and 2D Bento HTML architecture diagram (.archray/index.html) without uploading source code."
+      },
+      {
+        "name": "check_upgrade_advisories",
+        "description": "Match sanitized public dependency components (ecosystem, name, version) against curated ArchRay advisories, KEV/EPSS signals and EOL branches."
+      },
+      {
+        "name": "get_upgrade_playbook",
+        "description": "Return branch-level minimum safe versions and, for authenticated Pro/Team callers, curated upgrade playbooks and guardrailed AI prompt templates."
+      },
+      {
+        "name": "get_ecosystem_briefing",
+        "description": "Public, free daily briefing of recent curated security advisories across npm, PyPI and Docker with canonical archray.dev advisory URLs."
+      }
+    ]
+  }
+}

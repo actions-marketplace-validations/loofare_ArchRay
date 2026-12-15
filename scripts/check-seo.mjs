@@ -115,6 +115,11 @@ const REQUIRED_FILES = [
   'schema/v2/view.json',
   'skill.md',
   '.well-known/agent-skills/index.json',
+  '.well-known/mcp.json',
+  '.well-known/mcp/server-card.json',
+  'api/v1/marketplace/claude.json',
+  'api/v1/marketplace/codex.json',
+  'api/v1/marketplace/cursor.json',
   'images/demo-3d-en.webp',
   'images/demo-3d-zh.webp',
   'images/demo-2d-en.webp',
@@ -187,6 +192,64 @@ for (const [src, pub] of [['graph.schema.json', 'schema/v2/graph.json'], ['view.
   }
 }
 
+// MCP & IDE Marketplace static discovery endpoints check.
+{
+  const mcpPath = path.join(SITE, '.well-known', 'mcp.json');
+  const cardPath = path.join(SITE, '.well-known', 'mcp', 'server-card.json');
+  if (existsSync(mcpPath)) {
+    try {
+      const m = JSON.parse(readFileSync(mcpPath, 'utf8'));
+      if (m.schema_version !== '1.0') fail(`site/.well-known/mcp.json unexpected schema_version "${m.schema_version}"`);
+      if (m.registry !== 'io.github.loofare/archray') fail(`site/.well-known/mcp.json unexpected registry "${m.registry}"`);
+      if (m.server_card !== `${ORIGIN}/.well-known/mcp/server-card.json`) fail('site/.well-known/mcp.json server_card URL mismatch');
+      if (!Array.isArray(m.tools) || m.tools.length < 5) fail('site/.well-known/mcp.json missing tools list');
+    } catch (e) {
+      fail(`site/.well-known/mcp.json invalid JSON (${e.message})`);
+    }
+  }
+  if (existsSync(cardPath)) {
+    try {
+      const c = JSON.parse(readFileSync(cardPath, 'utf8'));
+      const expectedCardSchema = 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json';
+      if (c.$schema !== expectedCardSchema) fail(`site/.well-known/mcp/server-card.json $schema "${c.$schema}" !== "${expectedCardSchema}"`);
+      if (c.name !== 'io.github.loofare/archray') fail(`site/.well-known/mcp/server-card.json name "${c.name}" !== "io.github.loofare/archray"`);
+      if (!Array.isArray(c.remotes) || !c.remotes.some((r) => r.url === 'https://mcp.archray.dev/mcp')) {
+        fail('site/.well-known/mcp/server-card.json missing https://mcp.archray.dev/mcp remote');
+      }
+      if (!Array.isArray(c.capabilities?.tools) || c.capabilities.tools.length < 5) {
+        fail('site/.well-known/mcp/server-card.json missing capabilities.tools');
+      }
+    } catch (e) {
+      fail(`site/.well-known/mcp/server-card.json invalid JSON (${e.message})`);
+    }
+  }
+  for (const host of ['claude', 'codex', 'cursor']) {
+    const mpPath = path.join(SITE, 'api', 'v1', 'marketplace', `${host}.json`);
+    if (!existsSync(mpPath)) continue;
+    try {
+      const mp = JSON.parse(readFileSync(mpPath, 'utf8'));
+      const plugin = Array.isArray(mp.plugins) ? mp.plugins.find((p) => p && p.name === 'archray') : null;
+      if (!plugin) {
+        fail(`site/api/v1/marketplace/${host}.json missing "archray" plugin`);
+      } else if (!/^[0-9a-f]{40}$/.test(plugin.source?.sha || '')) {
+        fail(`site/api/v1/marketplace/${host}.json plugin.source.sha must be a pinned 40-char commit SHA`);
+      }
+    } catch (e) {
+      fail(`site/api/v1/marketplace/${host}.json invalid JSON (${e.message})`);
+    }
+  }
+}
+
+// Verify robots.txt explicitly allows BraveBot, CCBot, and Claude-SearchBot.
+{
+  const robotsTxt = existsSync(path.join(SITE, 'robots.txt')) ? readFileSync(path.join(SITE, 'robots.txt'), 'utf8') : '';
+  for (const bot of ['BraveBot', 'CCBot', 'Claude-SearchBot', 'GPTBot', 'OAI-SearchBot', 'ClaudeBot', 'PerplexityBot']) {
+    if (!new RegExp(`User-agent:\\s*${bot}\\b`, 'i').test(robotsTxt)) {
+      fail(`site/robots.txt missing explicit User-agent: ${bot} Allow rule`);
+    }
+  }
+}
+
 if (existsSync(path.join(SITE, 'en', 'index.html'))) {
   fail('Deprecated site/en/index.html still exists — remove it so /en/ uses HTTP 301 _redirects.');
 }
@@ -203,7 +266,7 @@ if (!/Strict-Transport-Security:\s*max-age=\d+/i.test(headersTxt)) {
 if (!/^\/assets\/\*/m.test(headersTxt) || !/immutable/.test(headersTxt)) {
   fail('site/_headers missing immutable cache policy for /assets/*.');
 }
-for (const hdrSection of ['/images/*', '/feed.xml', '/zh/feed.xml', '/changelog/*', '/zh/changelog/*', '/skill.md', '/.well-known/agent-skills/*']) {
+for (const hdrSection of ['/images/*', '/feed.xml', '/zh/feed.xml', '/changelog/*', '/zh/changelog/*', '/skill.md', '/.well-known/agent-skills/*', '/.well-known/mcp.json', '/.well-known/mcp/*', '/api/v1/marketplace/*']) {
   if (!headersTxt.includes(hdrSection)) fail(`site/_headers missing section for ${hdrSection}`);
 }
 
@@ -321,6 +384,13 @@ for (const file of htmlFiles) {
       fail(`${rel}: missing Bing verification meta msvalidate.01`);
     }
   }
+  if (/^(?:(?:zh|ja|ko|de|es)\/)?index\.html$/.test(rel)) {
+    for (const ecoHref of ['https://initarch.com/', 'https://llmworth.com/']) {
+      if (!html.includes(`href="${ecoHref}"`)) {
+        fail(`${rel}: footer missing ecosystem DoFollow link to ${ecoHref}`);
+      }
+    }
+  }
 
   // Googlebot stops fetching at 2 MB of decoded HTML; /demo must stay far below it and
   // keep its h1 / noscript summary inside the fetched prefix.
@@ -394,6 +464,9 @@ for (const file of htmlFiles) {
       if (!parsed['@context'] || !Array.isArray(parsed['@graph']) || !parsed['@graph'].length) {
         fail(`${rel}: JSON-LD missing @context or non-empty @graph`);
       } else {
+        if (raw.includes('https://archray.dev/#person')) {
+          fail(`${rel}: JSON-LD still references isolated "https://archray.dev/#person" instead of unified "https://davidyin.dev/#person"`);
+        }
         checkDanglingIds(parsed, rel);
         for (const node of parsed['@graph']) {
           if (node['@type'] === 'FAQPage' && Array.isArray(node.mainEntity)) {
@@ -525,7 +598,12 @@ for (const extraPublic of [
   `${ORIGIN}/llms-full.txt`,
   `${ORIGIN}/llms-zh.txt`,
   `${ORIGIN}/skill.md`,
-  `${ORIGIN}/.well-known/agent-skills/index.json`
+  `${ORIGIN}/.well-known/agent-skills/index.json`,
+  `${ORIGIN}/.well-known/mcp.json`,
+  `${ORIGIN}/.well-known/mcp/server-card.json`,
+  `${ORIGIN}/api/v1/marketplace/claude.json`,
+  `${ORIGIN}/api/v1/marketplace/codex.json`,
+  `${ORIGIN}/api/v1/marketplace/cursor.json`
 ]) {
   publicRoutes.add(extraPublic);
 }

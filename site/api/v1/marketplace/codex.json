@@ -1,0 +1,22 @@
+{
+  "name": "archray-skills",
+  "interface": {
+    "displayName": "ArchRay"
+  },
+  "plugins": [
+    {
+      "name": "archray",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/loofare/ArchRay.git",
+        "path": "./skill",
+        "sha": "3e6dcd432044089ddaa52f10d074e31654eb9a2d"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "NONE"
+      },
+      "category": "Architecture"
+    }
+  ]
+}

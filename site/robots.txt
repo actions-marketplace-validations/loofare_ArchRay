@@ -27,7 +27,16 @@ Allow: /
 User-agent: Claude-Web
 Allow: /
 
+User-agent: Claude-SearchBot
+Allow: /
+
 User-agent: PerplexityBot
+Allow: /
+
+User-agent: BraveBot
+Allow: /
+
+User-agent: CCBot
 Allow: /
 
 User-agent: Google-Extended
