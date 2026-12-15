@@ -49,6 +49,14 @@ const T = {
     strictLine: 'Strict-mode emails never guess paths. They print a local command such as',
     enterprise: 'Enterprise & partnership', enterpriseLead: 'Need 50+ repositories, private self-hosted intelligence hubs, custom security policies or architecture deep-dives? Tell us your stack and constraints.',
     email: 'Email: ', discussions: 'GitHub Discussions: ', freeNote: 'The free local base remains fully usable without an account or credit card.',
+    trustLine: 'Stripe secure pay (Visa · Mastercard · JCB · Apple/Google Pay · WeChat Pay) · 1-Year Pass = no auto-renewal · 14-day refund · Billed as Embertide Studio',
+    faqHeading: 'Frequently asked questions before subscribing',
+    faqs: [
+      ['Does the 1-Year Pass auto-renew, and what happens if I buy again?', 'No. The 1-Year Pass ($49 Pro / $249 Team) is a one-time 365-day payment with zero auto-renewal. Purchasing again with the same email extends your expiry by +365 days automatically.'],
+      ['Will I receive a Stripe receipt or invoice, and why does Embertide Studio appear?', 'Yes. Stripe emails an itemized receipt and PDF invoice immediately after payment. Embertide Studio is our studio legal entity and billing descriptor on card statements and invoices.'],
+      ['How does the 14-day no-questions-asked refund work?', 'Email pro@archray.dev within 14 calendar days of purchase from your checkout email (or share your Stripe receipt number) and we will issue a full 100% refund via Stripe within 2 business days.'],
+      ['Does ArchRay Pro ever upload my source code or secrets?', 'Never. Only sanitized package manifests (ecosystem, package name, version) are matched against advisories; source code, file paths, .env values, and secrets stay strictly local.'],
+    ],
     features: {
       free: ['Local 3D/2D viewer & health score (MIT)', 'Local Stdio MCP & CLI audit', 'Public advisory catalog', '1 trial project on weekly public digest'],
       pro: ['Up to 5 guarded repositories', 'Instant P0 email + weekly P1 patrol', 'Remote MCP playbooks & AI repair packs', 'Slack / Feishu / DingTalk webhooks'],
@@ -58,8 +66,8 @@ const T = {
   zh: {
     title: 'ArchRay Pro · 私有安全升级情报与持续守护 · 价格与团队方案',
     description: 'ArchRay Pro（$9/月或早鸟 $49/年）与 Team（$29/月或 $249/年）提供持续 SBOM 巡检、P0 即时邮件告警、Remote MCP 避坑指南与 AI 修复任务包。',
-    hero: '本地底座永久免费，<br />按需叠加私有持续升级情报。',
-    lead: 'ArchRay 本地版采用 MIT 开源协议，企业内部免费商用；Pro 与 Team 在云端完成采集、核验与分级，只把真正需要处理的决策推给你，绝不上传源码。',
+    hero: '本地底座永久免费，按需叠加私有持续升级情报。',
+    lead: 'ArchRay 本地版采用 MIT 开源协议，企业内部免费商用；Pro 与 Team 在云端每日核验与分级，仅推送可执行决策，绝不上传源码。',
     browse: '查看已核验情报', compare: '查看价格与套餐',
     pill1: '零源码上传', pill2: 'P0 即时，P1 周报', pill3: '14 天无理由退款',
     plans: '价格与套餐',
@@ -82,6 +90,14 @@ const T = {
     strictLine: '极严模式邮件不猜测项目路径，只输出本地命令，例如',
     enterprise: '企业定制与私有化部署', enterpriseLead: '如需 50+ 仓库配额、私有情报中台、定制安全规则或架构与供应链深度诊断，欢迎发邮件说明技术栈与约束。',
     email: '邮件：', discussions: 'GitHub Discussions：', freeNote: '免费本地底座无需注册账号或绑定银行卡即可完整使用。',
+    trustLine: 'Stripe 安全支付（Visa / Mastercard / JCB / Apple Pay / Google Pay / 微信支付）· 一年通行证不自动续费 · 14 天无理由退款 · 账单抬头 Embertide Studio',
+    faqHeading: '订阅前常见问题',
+    faqs: [
+      ['一年通行证会自动续费吗？重复购买怎么算？', '不会自动续费。$49 Pro 与 $249 Team 一年通行证均为一次性买断 365 天；到期前使用同一邮箱再次购买，系统会自动在剩余天数基础上顺延 365 天。'],
+      ['Stripe 付款后会收到发票/收据吗？账单抬头为什么显示 Embertide Studio？', '付款确认后 Stripe 会自动发送明细收据与可下载的 PDF Invoice 至下单邮箱。Embertide Studio 是 ArchRay 的官方发行主体，因此银行账单与发票抬头会显示该名称。'],
+      ['14 天无理由全额退款怎么申请？', '购买后 14 个自然日内使用下单邮箱发送邮件至 pro@archray.dev（或附带 Stripe 收据号），我们会在 2 个工作日内通过 Stripe 原路退回 100% 款项。'],
+      ['接入 Pro 会上传源代码或本地密钥吗？', '绝对不会。云端巡检只同步脱敏后的公开包生态、包名与版本号，接口层强制拦截源码、本地路径与 .env 密钥；极严模式连修复提示词都在纯本地拼装。'],
+    ],
     features: {
       free: ['本地 3D/2D 视图与健康度评分（MIT）', '本地 Stdio MCP 与 CLI 审计', '公开漏洞情报库查询', '1 个试用项目周报巡检'],
       pro: ['最多 5 个守护仓库', 'P0 紧急邮件秒推 + P1 周报巡检', 'Remote MCP 避坑指南 + AI 修复任务包', 'Slack / 飞书 / 钉钉 Webhook'],
@@ -115,6 +131,14 @@ const T = {
     strictLine: '厳格モードのメールはパスを推測せず、次のようなローカルコマンドのみを出力します',
     enterprise: 'エンタープライズと提携', enterpriseLead: '50以上のリポジトリ、プライベートハブ、カスタムセキュリティルール、CI展開についてはお気軽にご相談ください。',
     email: 'メール：', discussions: 'GitHub Discussions：', freeNote: '無料のローカル基盤はアカウント不要で完全に利用できます。',
+    trustLine: 'Stripe 安全決済（Visa · Mastercard · JCB · Apple/Google Pay · WeChat Pay）· 1年パスは自動更新なし · 14日間返金保証 · 請求名義は Embertide Studio',
+    faqHeading: 'ご購入前によくあるご質問',
+    faqs: [
+      ['1年パスは自動更新されますか？再購入すると期限はどうなりますか？', '自動更新は一切ありません。$49 Pro・$249 Team の1年パスは 365 日間の買い切りです。同じメールアドレスで追加購入すると残存期間に +365 日が自動加算されます。'],
+      ['Stripe の領収書・インボイスは発行されますか？請求名義が Embertide Studio なのはなぜですか？', '決済直後に Stripe から領収書と PDF インボイスが自動送信されます。Embertide Studio は ArchRay の運営スタジオの正式請求名義として明細書・領収書に表示されます。'],
+      ['14日間の全額返金保証はどのように申請しますか？', '購入日から14日以内に注文時のメールアドレスから pro@archray.dev 宛にご連絡いただくだけで、2営業日以内に Stripe 経由で 100% 全額返金いたします。'],
+      ['ソースコードや API キーがクラウドに送信されることはありますか？', 'ありません。公開パッケージ名とバージョンのみが照合され、ソースコード・ファイルパス・.env・秘密情報は一切送信されません。'],
+    ],
     features: {
       free: ['ローカル 3D/2D ビューアと健全性スコア (MIT)', 'ローカル Stdio MCP と CLI 監査', '公開アドバイザリページ', '1 プロジェクトの週次ダイジェスト'],
       pro: ['最大 5 リポジトリを継続監視', 'P0 即時メール + P1 週次巡回', 'Remote MCP プレイブック + AI 修復パック', 'Slack / Feishu / DingTalk Webhook'],
@@ -148,6 +172,14 @@ const T = {
     strictLine: '엄격 모드 이메일은 경로를 추측하지 않고 다음과 같은 로컬 명령만 출력합니다',
     enterprise: '엔터프라이즈 및 파트너십', enterpriseLead: '50개 이상 저장소, 프라이빗 허브, 맞춤 보안 규칙, CI 도입이 필요하시면 스택과 요구사항을 알려주세요.',
     email: '이메일: ', discussions: 'GitHub Discussions: ', freeNote: '무료 로컬 기반은 계정이나 카드 없이도 완전히 사용할 수 있습니다.',
+    trustLine: 'Stripe 안전 결제(Visa · Mastercard · JCB · Apple/Google Pay · WeChat Pay) · 1년 패스 자동 갱신 없음 · 14일 전액 환불 · 청구 명의 Embertide Studio',
+    faqHeading: '구독 전 자주 묻는 질문',
+    faqs: [
+      ['1년 패스는 자동 갱신되나요? 재구매 시 기간은 어떻게 되나요?', '자동 갱신되지 않습니다. $49 Pro와 $249 Team 1년 패스는 365일 일회성 결제이며, 동일 이메일로 다시 구매하면 기존 만료일에서 +365일이 자동 연장됩니다.'],
+      ['Stripe 영수증과 인보이스가 발급되나요? 왜 Embertide Studio로 표시되나요?', '결제 즉시 Stripe에서 영수증과 PDF 인보이스가 이메일로 자동 발송됩니다. Embertide Studio는 ArchRay의 공식 스튜디오 법인 명의로 카드 명세서와 인보이스에 표시됩니다.'],
+      ['14일 무조건 환불은 어떻게 신청하나요?', '결제 후 14일 이내에 결제 이메일로 pro@archray.dev에 요청하시면 영업일 기준 2일 이내에 Stripe를 통해 100% 전액 환불해 드립니다.'],
+      ['소스 코드나 시크릿이 클라우드로 업로드되나요?', '절대 업로드되지 않습니다. 공개 패키지 이름과 버전만 대조하며 소스 코드, 로컬 경로, .env 및 비밀 키는 서버로 전송되지 않습니다.'],
+    ],
     features: {
       free: ['로컬 3D/2D 뷰어 및 헬스 점수 (MIT)', '로컬 Stdio MCP 및 CLI 감사', '공개 보안 공지 카탈로그', '1개 체험 프로젝트 주간 다이제스트'],
       pro: ['최대 5개 저장소 지속 가드', 'P0 즉시 이메일 + P1 주간 순찰', 'Remote MCP 플레이북 + AI 수정 팩', 'Slack / Feishu / DingTalk 웹훅'],
@@ -157,8 +189,8 @@ const T = {
   de: {
     title: 'ArchRay Pro · Private Security-Upgrade-Intelligenz und kontinuierlicher Guard',
     description: 'ArchRay Pro ($9/Mo oder $49/Jahr Early Bird) und Team ($29/Mo oder $249/Jahr): SBOM-Guard, sofortige P0-Alerts, Remote-MCP-Playbooks und KI-Reparaturpakete.',
-    hero: 'Die kostenlose lokale Basis behalten. Kontinuierliche, private Upgrade-Intelligenz ergänzen.',
-    lead: 'ArchRay Local bleibt unter MIT-Lizenz kostenlos für interne Firmennutzung. Pro & Team liefern geprüfte, priorisierte Upgrade-Entscheidungen aus der Cloud – niemals Ihren Quellcode.',
+    hero: 'Lokale Basis kostenlos. Privater Upgrade-Guard dazu.',
+    lead: 'ArchRay Local bleibt MIT-frei für Teams. Pro & Team liefern geprüfte, priorisierte Upgrade-Entscheidungen aus der Cloud – ohne Quellcode-Upload.',
     browse: 'Geprüfte Advisories ansehen', compare: 'Pläne & Preise ansehen',
     pill1: 'Kein Quellcode-Upload', pill2: 'P0 sofort, P1 wöchentlich', pill3: '14 Tage Geld-zurück',
     plans: 'Pläne & Preise',
@@ -181,6 +213,14 @@ const T = {
     strictLine: 'E-Mails im strikten Modus raten keine Pfade, sondern geben einen lokalen Befehl aus wie',
     enterprise: 'Enterprise & Partnerschaft', enterpriseLead: 'Benötigen Sie 50+ Repositories, private Self-Hosted-Hubs oder individuelle Sicherheitsregeln? Schreiben Sie uns Ihren Stack.',
     email: 'E-Mail: ', discussions: 'GitHub Discussions: ', freeNote: 'Die kostenlose lokale Basis bleibt ohne Konto und ohne Kreditkarte voll nutzbar.',
+    trustLine: 'Stripe-Zahlung (Visa · Mastercard · JCB · Apple/Google Pay · WeChat Pay) · 1-Jahres-Pass ohne Auto-Abo · 14 Tage Erstattung · Abbuchung: Embertide Studio',
+    faqHeading: 'Häufige Fragen zum Kauf',
+    faqs: [
+      ['Verlängert sich der 1-Jahres-Pass automatisch?', 'Nein. Der 1-Jahres-Pass ($49 Pro / $249 Team) ist eine Einmalzahlung für 365 Tage ohne automatische Verlängerung. Ein erneuter Kauf mit derselben E-Mail verlängert die Laufzeit automatisch um +365 Tage.'],
+      ['Erhalte ich eine Stripe-Rechnung und warum steht dort Embertide Studio?', 'Ja. Stripe sendet direkt nach dem Checkout eine Quittung und PDF-Rechnung per E-Mail. Embertide Studio ist unser offizieller Studio-Abrechnungsname auf Kontoauszug und Rechnung.'],
+      ['Wie funktioniert die 14-Tage-Geld-zurück-Garantie?', 'Schreiben Sie innerhalb von 14 Kalendertagen von Ihrer Checkout-Adresse an pro@archray.dev; wir erstatten binnen 2 Werktagen zu 100 % über Stripe.'],
+      ['Werden Quellcode oder Secrets jemals hochgeladen?', 'Niemals. Es werden nur bereinigte Paketnamen und öffentliche Versionen abgeglichen; Quellcode, lokale Pfade und .env-Secrets bleiben komplett lokal.'],
+    ],
     features: {
       free: ['Lokaler 3D/2D-Viewer & Health Score (MIT)', 'Lokales Stdio-MCP & CLI-Audit', 'Öffentliche Advisory-Seiten', '1 Testprojekt im wöchentlichen Digest'],
       pro: ['Bis zu 5 geschützte Repositories', 'P0 sofort per E-Mail + P1 wöchentlich', 'Remote-MCP-Playbooks + KI-Reparaturpakete', 'Slack / Feishu / DingTalk Webhooks'],
@@ -190,8 +230,8 @@ const T = {
   es: {
     title: 'ArchRay Pro · Inteligencia privada de actualizaciones y guardia continua',
     description: 'ArchRay Pro ($9/mes o $49/año Early Bird) y Team ($29/mes o $249/año): guardia SBOM continua, alertas P0 inmediatas, playbooks Remote MCP y paquetes IA.',
-    hero: 'Mantén la base local gratuita. Añade inteligencia de actualizaciones continua y privada.',
-    lead: 'ArchRay Local sigue siendo MIT open source para uso comercial interno. Pro y Team verifican y priorizan en la nube, enviando solo decisiones accionables—nunca tu código fuente.',
+    hero: 'Base local gratuita. Inteligencia de actualizaciones privada y continua.',
+    lead: 'ArchRay Local sigue siendo MIT gratis para equipos. Pro y Team priorizan vulnerabilidades en la nube y envían solo decisiones accionables, sin subir tu código.',
     browse: 'Ver avisos verificados', compare: 'Ver planes y precios',
     pill1: 'Sin subir código', pill2: 'P0 inmediato, P1 semanal', pill3: 'Garantía de reembolso 14 días',
     plans: 'Planes y precios',
@@ -214,6 +254,14 @@ const T = {
     strictLine: 'Los correos en modo estricto no adivinan rutas; muestran un comando local como',
     enterprise: 'Empresa y alianzas', enterpriseLead: '¿Necesitas más de 50 repositorios, hub privado autohospedado o reglas personalizadas? Cuéntanos tu stack.',
     email: 'Email: ', discussions: 'GitHub Discussions: ', freeNote: 'La base local gratuita sigue siendo totalmente usable sin cuenta ni tarjeta.',
+    trustLine: 'Pago Stripe (Visa · Mastercard · JCB · Apple/Google Pay · WeChat Pay) · Pase 1 año sin renovación automática · Reembolso 14 días · Titular: Embertide Studio',
+    faqHeading: 'Preguntas frecuentes antes de suscribirte',
+    faqs: [
+      ['¿El Pase de 1 año se renueva automáticamente o acumula días?', 'No se renueva automáticamente. Es un pago único de 365 días ($49 Pro / $249 Team); si compras de nuevo con el mismo correo, se suman +365 días automáticamente.'],
+      ['¿Recibiré factura de Stripe y por qué aparece Embertide Studio?', 'Sí. Stripe envía por correo tu recibo y factura en PDF al instante. Embertide Studio es la entidad oficial que figura en el extracto y la factura.'],
+      ['¿Cómo solicito el reembolso completo de 14 días?', 'Escribe a pro@archray.dev dentro de los 14 días posteriores al pago desde el correo de compra y emitiremos el 100 % del reembolso por Stripe en 2 días hábiles.'],
+      ['¿Se sube código fuente o secretos a la nube?', 'Nunca. Solo se comparan nombres y versiones de paquetes públicos; el código fuente, rutas locales y secretos .env permanecen siempre en tu equipo.'],
+    ],
     features: {
       free: ['Visor 3D/2D local y puntuación de salud (MIT)', 'Stdio MCP local y auditoría CLI', 'Catálogo público de avisos', '1 proyecto de prueba en resumen semanal'],
       pro: ['Hasta 5 repositorios protegidos', 'Alerta P0 inmediata + patrulla P1 semanal', 'Playbooks Remote MCP + paquetes IA', 'Webhooks Slack / Feishu / DingTalk'],
@@ -244,6 +292,17 @@ function graph(lang) {
         { '@type': 'ListItem', position: 1, name: 'ArchRay', item: `${ORIGIN}/` },
         { '@type': 'ListItem', position: 2, name: lang === 'zh' ? 'Pro 与企业方案' : t.plans, item: url },
       ] },
+      {
+        '@type': 'FAQPage',
+        '@id': `${url}#faq`,
+        inLanguage: LANGS[lang].code,
+        mainEntityOfPage: { '@id': `${url}#webpage` },
+        mainEntity: t.faqs.map(([q, a]) => ({
+          '@type': 'Question',
+          name: q,
+          acceptedAnswer: { '@type': 'Answer', text: a },
+        })),
+      },
     ],
   };
 }
@@ -253,14 +312,22 @@ function navHrefSafe(lang, key) {
   return '/';
 }
 
+function stripeHref(baseUrl, lang) {
+  return `${baseUrl}?locale=${encodeURIComponent(lang)}`;
+}
+
 function page(lang) {
   const t = T[lang];
   const meta = LANGS[lang];
   const legalPrefix = lang === 'zh' ? '/zh/legal' : '/legal';
+  const proPassUrl = stripeHref(STRIPE.proYearly, lang);
+  const proMonthUrl = stripeHref(STRIPE.proMonthly, lang);
+  const teamPassUrl = stripeHref(STRIPE.teamYearly, lang);
+  const teamMonthUrl = stripeHref(STRIPE.teamMonthly, lang);
   const ctas = {
     free: `<div class="plan-ctas"><a class="btn-outline" href="https://github.com/loofare/ArchRay" target="_blank" rel="noopener noreferrer">${esc(t.freeCta)}</a></div>`,
-    pro: `<div class="plan-ctas"><a class="btn-solid" href="${STRIPE.proYearly}" target="_blank" rel="noopener noreferrer">${esc(t.proCtaYear)}</a><a class="btn-outline" href="${STRIPE.proMonthly}" target="_blank" rel="noopener noreferrer">${esc(t.proCtaMonth)}</a></div>`,
-    team: `<div class="plan-ctas"><a class="btn-solid" href="${STRIPE.teamYearly}" target="_blank" rel="noopener noreferrer">${esc(t.teamCtaYear)}</a><a class="btn-outline" href="${STRIPE.teamMonthly}" target="_blank" rel="noopener noreferrer">${esc(t.teamCtaMonth)}</a></div>`,
+    pro: `<div class="plan-ctas"><a class="btn-solid" href="${proPassUrl}" target="_blank" rel="noopener noreferrer" data-pro-buy>${esc(t.proCtaYear)}</a><a class="btn-outline" href="${proMonthUrl}" target="_blank" rel="noopener noreferrer">${esc(t.proCtaMonth)}</a></div><p class="plan-trust">${esc(t.trustLine)}</p>`,
+    team: `<div class="plan-ctas"><a class="btn-solid" href="${teamPassUrl}" target="_blank" rel="noopener noreferrer">${esc(t.teamCtaYear)}</a><a class="btn-outline" href="${teamMonthUrl}" target="_blank" rel="noopener noreferrer">${esc(t.teamCtaMonth)}</a></div><p class="plan-trust">${esc(t.trustLine)}</p>`,
   };
   const plans = ['free', 'pro', 'team'];
   const planCards = plans.map((kind) => {
@@ -274,25 +341,33 @@ function page(lang) {
       ${ctas[kind]}
     </article>`;
   }).join('\n');
+  const faqColors = ['var(--tomato)', 'var(--sun)', 'var(--mint)', 'var(--sky)'];
+  const faqItems = t.faqs.map(([q, a], idx) => `<details class="faq-item" style="--c:${faqColors[idx % faqColors.length]}"${idx === 0 ? ' open' : ''}>
+        <summary>${esc(q)}</summary>
+        <p>${esc(a)}</p>
+      </details>`).join('\n');
   const crumb = breadcrumb(meta, [`<a href="${meta.prefix || ''}/">ArchRay</a>`, `<span aria-current="page">${esc(t.plans)}</span>`]);
   return `${head({ lang, title: t.title, description: t.description, url: proUrl(lang), pair, graph: graph(lang) })}
 ${header({ lang, active: 'pro', pair })}
-  <main id="main" class="wrap guide-main">
+  <main id="main" class="wrap guide-main pro-main">
     ${crumb}
     <section class="pro-hero">
-      <span class="eyebrow">${esc(t.pill1)} · ${esc(t.pill3)}</span>
       <h1>${t.hero}</h1>
       <p class="guide-lead">${esc(t.lead)}</p>
       <ul class="pts"><li style="--c:var(--sun)">${esc(t.pill1)}</li><li style="--c:var(--mint)">${esc(t.pill2)}</li><li style="--c:var(--sky)">${esc(t.pill3)}</li></ul>
       <div class="pro-actions">
-        <a class="btn primary" href="#plans">${esc(t.compare)}</a>
-        <a class="btn" href="${navHrefSafe(lang, 'advisories')}">${esc(t.browse)}</a>
+        <a class="btn primary" href="${proPassUrl}" target="_blank" rel="noopener noreferrer" data-pro-hero-buy>${esc(t.proCtaYear)}</a>
+        <a class="btn" href="#plans">${esc(t.compare)}</a>
       </div>
     </section>
     <section id="plans">
       <h2>${esc(t.plans)}</h2>
       <div class="plan-grid">${planCards}</div>
       <p class="plan-billing-note">${esc(t.plansNote)} <a href="${STRIPE.portal}" target="_blank" rel="noopener noreferrer">${esc(t.portalLabel)}</a> ${esc(t.legalJoin)} <a href="${legalPrefix}/terms/">${esc(t.termsLabel)}</a> · <a href="${legalPrefix}/privacy/">${esc(t.privacyLabel)}</a> · <a href="${legalPrefix}/refund/">${esc(t.refundLabel)}</a>.</p>
+    </section>
+    <section id="faq" class="pro-faq">
+      <h2>${esc(t.faqHeading)}</h2>
+      <div class="guide-faq">${faqItems}</div>
     </section>
     <section id="connect">
       <h2>${esc(t.connect)}</h2>
@@ -387,24 +462,25 @@ const LEGAL_PAGES = [
   },
   {
     slug: 'refund',
+    updated: '2026-12-15',
     en: {
       title: 'Refund Policy · 14-Day Money-Back Guarantee · ArchRay',
-      description: 'ArchRay Security Guard 14-day no-questions-asked refund policy for Pro and Team monthly and annual subscriptions purchased via Stripe.',
+      description: 'ArchRay Security Guard 14-day no-questions-asked refund policy for Pro and Team one-time 1-Year Passes and monthly subscriptions via Stripe.',
       h1: 'Refund Policy',
       sections: [
-        ['1. 14-Day No-Questions-Asked Refund', 'If ArchRay Security Guard Pro or Team does not fit your workflow, email pro@archray.dev within 14 calendar days of your initial charge or annual renewal and we will issue a full 100% refund back to your original payment method via Stripe.'],
-        ['2. How to Request a Refund', 'Send a short message to pro@archray.dev from the email address used at checkout (or include your Stripe receipt number). Most refunds are processed within 2 business days; Stripe typically reflects the credit on your card within 5–10 business days.'],
-        ['3. Self-Serve Cancellation', 'To stop future renewals at any time without emailing support, open the Stripe Customer Portal and click Cancel subscription. Your plan stays active through the end of the already-paid period.'],
+        ['1. 14-Day No-Questions-Asked Refund', 'If ArchRay Security Guard Pro or Team does not fit your workflow, email pro@archray.dev within 14 calendar days of purchasing a one-time 1-Year Pass (no auto-renewal) or your initial monthly subscription charge, and we will issue a full 100% refund back to your original payment method via Stripe.'],
+        ['2. How to Request a Refund', 'Send a short message to pro@archray.dev from the email address used at checkout (or include your Stripe receipt number). Most refunds are processed within 2 business days; Stripe typically reflects the credit on your card or payment method within 5–10 business days.'],
+        ['3. 1-Year Pass & Monthly Self-Serve Cancellation', '1-Year Passes ($49 Pro / $249 Team) are one-time 365-day payments and never auto-renew (purchasing again with the same email stacks +365 days). For monthly subscriptions, open the Stripe Customer Portal and click Cancel subscription anytime to stop future renewals; your plan stays active through the end of the already-paid period.'],
       ],
     },
     zh: {
       title: '退款政策 · 14 天无理由退款保障 · ArchRay',
-      description: 'ArchRay Security Guard Pro 与 Team 订阅的 14 天无理由全额退款政策与自助取消说明。',
+      description: 'ArchRay Security Guard Pro 与 Team 一年通行证（一次性不自动续费）及月付订阅的 14 天无理由全额退款政策与自助取消说明。',
       h1: '退款政策',
       sections: [
-        ['1. 14 天无理由全额退款', '首次订阅或年付续费后的 14 个自然日内，如果 ArchRay Security Guard Pro 或 Team 未能满足你的预期，只需发邮件至 pro@archray.dev，我们将通过 Stripe 原路退还 100% 款项，不设门槛。'],
-        ['2. 申请方式与到账时效', '请使用下单时填写的邮箱致信 pro@archray.dev（或在邮件中附上 Stripe 收据编号）。我们通常会在 2 个工作日内完成退款操作，原支付渠道一般 5–10 个工作日内到账。'],
-        ['3. 随时自助取消续费', '如仅需关闭下期自动续费，无需联系客服，直接打开 Stripe 客户门户即可一键取消，当期已付费权益会完整保留至周期结束。'],
+        ['1. 14 天无理由全额退款', '购买一次性「一年通行证」（不自动续费）或首次开通月付订阅后的 14 个自然日内，如果 ArchRay Security Guard Pro 或 Team 未能满足你的预期，只需发邮件至 pro@archray.dev，我们将通过 Stripe 原路退还 100% 款项，不设门槛。'],
+        ['2. 申请方式与到账时效', '请使用下单时填写的邮箱致信 pro@archray.dev（或在邮件中附上 Stripe 收据编号）。我们通常会在 2 个工作日内完成退款操作，原支付渠道（银行卡或微信支付）一般 5–10 个工作日内到账。'],
+        ['3. 一年通行证不自动续费与月付自助取消', '「一年通行证」（$49 Pro / $249 Team）为一次性买断 365 天，绝不自动续费（同一邮箱再次购买会自动顺延 365 天）。月付订阅用户如需关闭下期自动续费，无需联系客服，直接打开 Stripe 客户门户即可一键取消，当期已付费权益会完整保留至周期结束。'],
       ],
     },
   },
@@ -417,13 +493,14 @@ function legalUrl(slug, lang) {
 function renderLegalPage(doc, lang) {
   const meta = LANGS[lang];
   const d = doc[lang];
+  const docDate = doc.updated || TODAY;
   const url = legalUrl(doc.slug, lang);
   const legalPair = { en: legalUrl(doc.slug, 'en'), zh: legalUrl(doc.slug, 'zh') };
   const schema = {
     '@context': 'https://schema.org',
     '@graph': [
       { '@type': 'WebSite', '@id': `${ORIGIN}/#website`, url: `${ORIGIN}/`, name: 'ArchRay', inLanguage: ['en', 'zh-CN'] },
-      { '@type': 'WebPage', '@id': `${url}#webpage`, url, name: d.title, description: d.description, inLanguage: meta.code, datePublished: TODAY, dateModified: TODAY, isPartOf: { '@id': `${ORIGIN}/#website` } },
+      { '@type': 'WebPage', '@id': `${url}#webpage`, url, name: d.title, description: d.description, inLanguage: meta.code, datePublished: TODAY, dateModified: docDate, isPartOf: { '@id': `${ORIGIN}/#website` } },
     ],
   };
   const crumb = breadcrumb(meta, [
@@ -438,7 +515,7 @@ ${header({ lang, active: 'pro', pair: legalPair })}
     ${crumb}
     <article class="legal-doc">
       <h1>${esc(d.h1)}</h1>
-      <p class="legal-meta">${lang === 'zh' ? `最后更新：${TODAY} · 联系邮箱：pro@archray.dev` : `Last updated: ${TODAY} · Contact: pro@archray.dev`}</p>
+      <p class="legal-meta">${lang === 'zh' ? `最后更新：${docDate} · 联系邮箱：pro@archray.dev` : `Last updated: ${docDate} · Contact: pro@archray.dev`}</p>
       ${body}
       <p class="plan-billing-note">${lang === 'zh' ? '订阅管理与发票下载：' : 'Manage subscription & invoices: '} <a href="${STRIPE.portal}" target="_blank" rel="noopener noreferrer">${lang === 'zh' ? 'Stripe 客户门户' : 'Stripe Customer Portal'}</a> · <a href="${proPath(lang)}">${lang === 'zh' ? '返回 Pro 方案页' : 'Back to Pro plans'}</a></p>
     </article>

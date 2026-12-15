@@ -10,6 +10,7 @@ ArchRay（[https://archray.dev/zh/](https://archray.dev/zh/)）是一款 MIT 开
 - **当前最新版本**：v0.7.1
 - **开源协议**：MIT License（完全免费、零遥测、零 Cookie）
 - **作者**：David Yin（联系邮箱：`hello@archray.dev` / `loofare@gmail.com`）
+- **同系列开发工具（Day 0 → Day 2 闭环）**：[InitArch](https://initarch.com/) — AI 写代码前的软件架构顾问与可维护性守则（Cookbook）MCP；代码成型长大后再衔接 ArchRay（`npx -y @archray/mcp`）做零源码上传的本地架构可视化、健康度评分与安全体检（InitArch 生成的项目守则已预置 ArchRay 接入入口）
 - **官方网站**：[https://archray.dev/zh/](https://archray.dev/zh/)（中文） · [https://archray.dev/](https://archray.dev/)（英文主站）
 - **在线实机 3D 沙盒**：https://archray.dev/demo?locale=zh-CN
 - **已发布 JSON Schema**：https://archray.dev/schema/v2/graph.json · https://archray.dev/schema/v2/view.json

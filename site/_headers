@@ -90,6 +90,38 @@
   Link: <https://archray.dev/llms-zh.txt>; rel="alternate"; type="text/markdown"
   Cache-Control: public, max-age=0, must-revalidate
 
+/ja/guides/*
+  Link: <https://archray.dev/llms.txt>; rel="alternate"; type="text/markdown"
+  Cache-Control: public, max-age=0, must-revalidate
+
+/ja/compare/*
+  Link: <https://archray.dev/llms.txt>; rel="alternate"; type="text/markdown"
+  Cache-Control: public, max-age=0, must-revalidate
+
+/ko/guides/*
+  Link: <https://archray.dev/llms.txt>; rel="alternate"; type="text/markdown"
+  Cache-Control: public, max-age=0, must-revalidate
+
+/ko/compare/*
+  Link: <https://archray.dev/llms.txt>; rel="alternate"; type="text/markdown"
+  Cache-Control: public, max-age=0, must-revalidate
+
+/de/guides/*
+  Link: <https://archray.dev/llms.txt>; rel="alternate"; type="text/markdown"
+  Cache-Control: public, max-age=0, must-revalidate
+
+/de/compare/*
+  Link: <https://archray.dev/llms.txt>; rel="alternate"; type="text/markdown"
+  Cache-Control: public, max-age=0, must-revalidate
+
+/es/guides/*
+  Link: <https://archray.dev/llms.txt>; rel="alternate"; type="text/markdown"
+  Cache-Control: public, max-age=0, must-revalidate
+
+/es/compare/*
+  Link: <https://archray.dev/llms.txt>; rel="alternate"; type="text/markdown"
+  Cache-Control: public, max-age=0, must-revalidate
+
 /styles/*
   Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
 
@@ -139,3 +171,14 @@
 /robots.txt
   Content-Type: text/plain; charset=utf-8
   Cache-Control: public, max-age=3600
+
+# Agent Skills Discovery v0.2.0 (`npx skills add https://archray.dev`).
+/skill.md
+  Content-Type: text/markdown; charset=utf-8
+  Cache-Control: public, max-age=3600
+  Access-Control-Allow-Origin: *
+
+/.well-known/agent-skills/*
+  Content-Type: application/json; charset=utf-8
+  Cache-Control: public, max-age=3600
+  Access-Control-Allow-Origin: *

@@ -116,6 +116,48 @@
           "item": "https://archray.dev/es/pro/"
         }
       ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://archray.dev/es/pro/#faq",
+      "inLanguage": "es",
+      "mainEntityOfPage": {
+        "@id": "https://archray.dev/es/pro/#webpage"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿El Pase de 1 año se renueva automáticamente o acumula días?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No se renueva automáticamente. Es un pago único de 365 días ($49 Pro / $249 Team); si compras de nuevo con el mismo correo, se suman +365 días automáticamente."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Recibiré factura de Stripe y por qué aparece Embertide Studio?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí. Stripe envía por correo tu recibo y factura en PDF al instante. Embertide Studio es la entidad oficial que figura en el extracto y la factura."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cómo solicito el reembolso completo de 14 días?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Escribe a pro@archray.dev dentro de los 14 días posteriores al pago desde el correo de compra y emitiremos el 100 % del reembolso por Stripe en 2 días hábiles."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Se sube código fuente o secretos a la nube?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nunca. Solo se comparan nombres y versiones de paquetes públicos; el código fuente, rutas locales y secretos .env permanecen siempre en tu equipo."
+          }
+        }
+      ]
     }
   ]
 }</script>
@@ -123,10 +165,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" /></noscript>
-  <link rel="stylesheet" href="/styles/tokens.css?v=077" />
-  <link rel="stylesheet" href="/styles/site.css?v=077" />
-  <link rel="stylesheet" href="/styles/guides.css?v=077" />
-  <link rel="stylesheet" href="/styles/advisories.css?v=077" />
+  <link rel="stylesheet" href="/styles/tokens.css?v=079" />
+  <link rel="stylesheet" href="/styles/site.css?v=079" />
+  <link rel="stylesheet" href="/styles/guides.css?v=079" />
+  <link rel="stylesheet" href="/styles/advisories.css?v=079" />
   
 </head>
 <body>
@@ -174,16 +216,15 @@
       <div class="scroll-progress-bar" id="scrollProgressBar" aria-hidden="true"></div>
     </div>
   </header>
-  <main id="main" class="wrap guide-main">
+  <main id="main" class="wrap guide-main pro-main">
     <nav class="guide-crumb" aria-label="Ruta de navegación"><a href="/es/">ArchRay</a><span class="guide-crumb-sep" aria-hidden="true">›</span><span aria-current="page">Planes y precios</span></nav>
     <section class="pro-hero">
-      <span class="eyebrow">Sin subir código · Garantía de reembolso 14 días</span>
-      <h1>Mantén la base local gratuita. Añade inteligencia de actualizaciones continua y privada.</h1>
-      <p class="guide-lead">ArchRay Local sigue siendo MIT open source para uso comercial interno. Pro y Team verifican y priorizan en la nube, enviando solo decisiones accionables—nunca tu código fuente.</p>
+      <h1>Base local gratuita. Inteligencia de actualizaciones privada y continua.</h1>
+      <p class="guide-lead">ArchRay Local sigue siendo MIT gratis para equipos. Pro y Team priorizan vulnerabilidades en la nube y envían solo decisiones accionables, sin subir tu código.</p>
       <ul class="pts"><li style="--c:var(--sun)">Sin subir código</li><li style="--c:var(--mint)">P0 inmediato, P1 semanal</li><li style="--c:var(--sky)">Garantía de reembolso 14 días</li></ul>
       <div class="pro-actions">
-        <a class="btn primary" href="#plans">Ver planes y precios</a>
-        <a class="btn" href="/es/advisories/">Ver avisos verificados</a>
+        <a class="btn primary" href="https://buy.stripe.com/4gMaEY4pwglL76D0Rwb7y0e?locale=es" target="_blank" rel="noopener noreferrer" data-pro-hero-buy>Obtener Pro — $49 Pase 1 año</a>
+        <a class="btn" href="#plans">Ver planes y precios</a>
       </div>
     </section>
     <section id="plans">
@@ -198,15 +239,34 @@
       <span class="plan-badge">Early Bird</span>
       <h3>Pro</h3><p class="plan-price">$49 · Pase de 1 año (Early Bird) · o $9/mes</p><p>Monitorización continua de vulnerabilidades y paquetes de reparación IA sin subir código.</p>
       <ul class="plan-features"><li>Hasta 5 repositorios protegidos</li><li>Alerta P0 inmediata + patrulla P1 semanal</li><li>Playbooks Remote MCP + paquetes IA</li><li>Webhooks Slack / Feishu / DingTalk</li></ul>
-      <div class="plan-ctas"><a class="btn-solid" href="https://buy.stripe.com/4gMaEY4pwglL76D0Rwb7y0e" target="_blank" rel="noopener noreferrer">Obtener Pro — $49 Pase 1 año</a><a class="btn-outline" href="https://buy.stripe.com/4gM00k8FM1qRcqXdEib7y0a" target="_blank" rel="noopener noreferrer">Mensual — $9/mes</a></div>
+      <div class="plan-ctas"><a class="btn-solid" href="https://buy.stripe.com/4gMaEY4pwglL76D0Rwb7y0e?locale=es" target="_blank" rel="noopener noreferrer" data-pro-buy>Obtener Pro — $49 Pase 1 año</a><a class="btn-outline" href="https://buy.stripe.com/4gM00k8FM1qRcqXdEib7y0a?locale=es" target="_blank" rel="noopener noreferrer">Mensual — $9/mes</a></div><p class="plan-trust">Pago Stripe (Visa · Mastercard · JCB · Apple/Google Pay · WeChat Pay) · Pase 1 año sin renovación automática · Reembolso 14 días · Titular: Embertide Studio</p>
     </article>
 <article class="plan-card is-enterprise">
       
       <h3>Team &amp; Enterprise</h3><p class="plan-price">$249 · Pase de 1 año · o $29/mes</p><p>Múltiples repositorios, sincronización CI SBOM, claves de equipo y webhooks. Enterprise 50+ a medida.</p>
       <ul class="plan-features"><li>Hasta 25 repositorios protegidos</li><li>Sincronización CI SBOM de 5 líneas</li><li>Modo estricto sin metadatos</li><li>Claves compartidas y triaje prioritario</li></ul>
-      <div class="plan-ctas"><a class="btn-solid" href="https://buy.stripe.com/aFa9AUg8e3yZbmTeImb7y0f" target="_blank" rel="noopener noreferrer">Obtener Team — $249 Pase 1 año</a><a class="btn-outline" href="https://buy.stripe.com/00wdRa5tA0mNcqXbwab7y0c" target="_blank" rel="noopener noreferrer">Mensual — $29/mes</a></div>
+      <div class="plan-ctas"><a class="btn-solid" href="https://buy.stripe.com/aFa9AUg8e3yZbmTeImb7y0f?locale=es" target="_blank" rel="noopener noreferrer">Obtener Team — $249 Pase 1 año</a><a class="btn-outline" href="https://buy.stripe.com/00wdRa5tA0mNcqXbwab7y0c?locale=es" target="_blank" rel="noopener noreferrer">Mensual — $29/mes</a></div><p class="plan-trust">Pago Stripe (Visa · Mastercard · JCB · Apple/Google Pay · WeChat Pay) · Pase 1 año sin renovación automática · Reembolso 14 días · Titular: Embertide Studio</p>
     </article></div>
       <p class="plan-billing-note">El Pase de 1 año es un pago único sin renovación automática (Tarjeta y WeChat Pay); el plan mensual se renueva automáticamente. Clave API al instante por correo. Gestión en el <a href="https://billing.stripe.com/p/login/14A4gAg8e1qR3Ur43Ib7y00" target="_blank" rel="noopener noreferrer">Portal de clientes de Stripe</a> · Legal: <a href="/legal/terms/">Términos</a> · <a href="/legal/privacy/">Privacidad</a> · <a href="/legal/refund/">Reembolsos</a>.</p>
+    </section>
+    <section id="faq" class="pro-faq">
+      <h2>Preguntas frecuentes antes de suscribirte</h2>
+      <div class="guide-faq"><details class="faq-item" style="--c:var(--tomato)" open>
+        <summary>¿El Pase de 1 año se renueva automáticamente o acumula días?</summary>
+        <p>No se renueva automáticamente. Es un pago único de 365 días ($49 Pro / $249 Team); si compras de nuevo con el mismo correo, se suman +365 días automáticamente.</p>
+      </details>
+<details class="faq-item" style="--c:var(--sun)">
+        <summary>¿Recibiré factura de Stripe y por qué aparece Embertide Studio?</summary>
+        <p>Sí. Stripe envía por correo tu recibo y factura en PDF al instante. Embertide Studio es la entidad oficial que figura en el extracto y la factura.</p>
+      </details>
+<details class="faq-item" style="--c:var(--mint)">
+        <summary>¿Cómo solicito el reembolso completo de 14 días?</summary>
+        <p>Escribe a pro@archray.dev dentro de los 14 días posteriores al pago desde el correo de compra y emitiremos el 100 % del reembolso por Stripe en 2 días hábiles.</p>
+      </details>
+<details class="faq-item" style="--c:var(--sky)">
+        <summary>¿Se sube código fuente o secretos a la nube?</summary>
+        <p>Nunca. Solo se comparan nombres y versiones de paquetes públicos; el código fuente, rutas locales y secretos .env permanecen siempre en tu equipo.</p>
+      </details></div>
     </section>
     <section id="connect">
       <h2>Tres formas de conectar</h2>
@@ -264,7 +324,7 @@
       <nav class="footer-links" aria-label="Footer navigation">
         <a href="/es/">Inicio</a>
         <a href="/es/guides/">Guías</a>
-        <a href="/compare/mermaid-structurizr-eraser/">Comparar</a>
+        <a href="/es/compare/mermaid-structurizr-eraser/">Comparar</a>
         <a href="/changelog/">Cambios</a>
         <a href="/es/advisories/">Avisos</a>
         <a href="/es/pro/">Pro</a>
@@ -279,9 +339,9 @@
         <a href="mailto:pro@archray.dev">pro@archray.dev</a>
       </nav>
       <span class="footer-copy">Creado por <a class="maker" href="https://davidyin.dev" target="_blank" rel="author noopener noreferrer">David Yin</a> · MIT Código Abierto · Mapas 3D/2D, Health Score y Guardia de Dependencias</span>
-      <span class="footer-fn">La CLI local funciona 100 % offline · Vigilancia continua vía Pro</span>
+      <span class="footer-fn">La CLI local funciona 100 % offline · Vigilancia continua vía Pro · Herramienta hermana: <a class="eco-link" href="https://initarch.com/" target="_blank" rel="noopener">InitArch</a> (asesor de arquitectura Day 0 MCP antes del código IA)</span>
     </div>
   </footer>
-  <script src="/guides.js?v=077" defer></script>
+  <script src="/guides.js?v=079" defer></script>
 </body>
 </html>

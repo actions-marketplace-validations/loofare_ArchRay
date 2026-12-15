@@ -444,6 +444,18 @@ code:not(pre code) { overflow-wrap: anywhere; word-break: break-word; }
   font-size: 13px;
 }
 
+.footer-fn .eco-link {
+  color: var(--ink-strong);
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 1.5px solid var(--line-strong);
+}
+
+.footer-fn .eco-link:hover {
+  color: var(--tomato-ink);
+  border-bottom-color: var(--tomato);
+}
+
 /* ---- Share Modal ---- */
 .page-share-backdrop {
   position: fixed;
@@ -599,4 +611,101 @@ code:not(pre code) { overflow-wrap: anywhere; word-break: break-word; }
     transition-duration: 1ms !important;
     animation-duration: 1ms !important;
   }
+}
+
+/* ---- AI Referral Query Micro-Bar (Zero CLS, Login-Free) ---- */
+@keyframes aiqIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+.aiq-bar {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 90;
+  width: min(368px, calc(100vw - 32px));
+  padding: 13px 15px 14px;
+  background: var(--paper);
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--r-lg);
+  box-shadow: var(--sh-lg);
+  contain: layout style paint;
+  animation: aiqIn 0.25s var(--ease) both;
+}
+
+.aiq-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 9px;
+}
+
+.aiq-title {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--ink-strong);
+  line-height: 1.35;
+}
+
+.aiq-close {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--ink-strong);
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+}
+.aiq-close:hover { background: var(--paper-2); }
+
+.aiq-form {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.aiq-form input {
+  flex: 1;
+  min-width: 0;
+  height: 36px;
+  padding: 0 11px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  color: var(--ink-strong);
+  font-family: var(--font-sans);
+  font-size: 13px;
+}
+
+.aiq-submit {
+  height: 36px;
+  padding: 0 13px;
+  flex: none;
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--r-pill);
+  background: var(--sun);
+  color: #17130C;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: var(--sh-sm);
+}
+.aiq-submit:hover { background: var(--cta-hover); }
+
+.aiq-thanks {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--emerald-text);
+}
+
+@media (max-width: 520px) {
+  .aiq-bar { left: 12px; right: 12px; bottom: 12px; width: auto; }
 }

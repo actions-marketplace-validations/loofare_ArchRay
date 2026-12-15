@@ -116,6 +116,48 @@
           "item": "https://archray.dev/zh/pro/"
         }
       ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://archray.dev/zh/pro/#faq",
+      "inLanguage": "zh-CN",
+      "mainEntityOfPage": {
+        "@id": "https://archray.dev/zh/pro/#webpage"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "一年通行证会自动续费吗？重复购买怎么算？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不会自动续费。$49 Pro 与 $249 Team 一年通行证均为一次性买断 365 天；到期前使用同一邮箱再次购买，系统会自动在剩余天数基础上顺延 365 天。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Stripe 付款后会收到发票/收据吗？账单抬头为什么显示 Embertide Studio？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "付款确认后 Stripe 会自动发送明细收据与可下载的 PDF Invoice 至下单邮箱。Embertide Studio 是 ArchRay 的官方发行主体，因此银行账单与发票抬头会显示该名称。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "14 天无理由全额退款怎么申请？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "购买后 14 个自然日内使用下单邮箱发送邮件至 pro@archray.dev（或附带 Stripe 收据号），我们会在 2 个工作日内通过 Stripe 原路退回 100% 款项。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "接入 Pro 会上传源代码或本地密钥吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "绝对不会。云端巡检只同步脱敏后的公开包生态、包名与版本号，接口层强制拦截源码、本地路径与 .env 密钥；极严模式连修复提示词都在纯本地拼装。"
+          }
+        }
+      ]
     }
   ]
 }</script>
@@ -123,10 +165,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@500;700;900&display=swap" rel="stylesheet" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@500;700;900&display=swap" rel="stylesheet" /></noscript>
-  <link rel="stylesheet" href="/styles/tokens.css?v=077" />
-  <link rel="stylesheet" href="/styles/site.css?v=077" />
-  <link rel="stylesheet" href="/styles/guides.css?v=077" />
-  <link rel="stylesheet" href="/styles/advisories.css?v=077" />
+  <link rel="stylesheet" href="/styles/tokens.css?v=079" />
+  <link rel="stylesheet" href="/styles/site.css?v=079" />
+  <link rel="stylesheet" href="/styles/guides.css?v=079" />
+  <link rel="stylesheet" href="/styles/advisories.css?v=079" />
   
 </head>
 <body>
@@ -174,16 +216,15 @@
       <div class="scroll-progress-bar" id="scrollProgressBar" aria-hidden="true"></div>
     </div>
   </header>
-  <main id="main" class="wrap guide-main">
+  <main id="main" class="wrap guide-main pro-main">
     <nav class="guide-crumb" aria-label="面包屑导航"><a href="/zh/">ArchRay</a><span class="guide-crumb-sep" aria-hidden="true">›</span><span aria-current="page">价格与套餐</span></nav>
     <section class="pro-hero">
-      <span class="eyebrow">零源码上传 · 14 天无理由退款</span>
-      <h1>本地底座永久免费，<br />按需叠加私有持续升级情报。</h1>
-      <p class="guide-lead">ArchRay 本地版采用 MIT 开源协议，企业内部免费商用；Pro 与 Team 在云端完成采集、核验与分级，只把真正需要处理的决策推给你，绝不上传源码。</p>
+      <h1>本地底座永久免费，按需叠加私有持续升级情报。</h1>
+      <p class="guide-lead">ArchRay 本地版采用 MIT 开源协议，企业内部免费商用；Pro 与 Team 在云端每日核验与分级，仅推送可执行决策，绝不上传源码。</p>
       <ul class="pts"><li style="--c:var(--sun)">零源码上传</li><li style="--c:var(--mint)">P0 即时，P1 周报</li><li style="--c:var(--sky)">14 天无理由退款</li></ul>
       <div class="pro-actions">
-        <a class="btn primary" href="#plans">查看价格与套餐</a>
-        <a class="btn" href="/zh/advisories/">查看已核验情报</a>
+        <a class="btn primary" href="https://buy.stripe.com/4gMaEY4pwglL76D0Rwb7y0e?locale=zh" target="_blank" rel="noopener noreferrer" data-pro-hero-buy>开通 Pro — $49 一年通行证（支持微信支付）</a>
+        <a class="btn" href="#plans">查看价格与套餐</a>
       </div>
     </section>
     <section id="plans">
@@ -198,15 +239,34 @@
       <span class="plan-badge">早鸟特惠</span>
       <h3>Pro</h3><p class="plan-price">$49 · 一年通行证（早鸟） · 或 $9/月</p><p>无需上传源码，为个人开发者与维护者提供每日漏洞巡检与防越界 AI 修复包。</p>
       <ul class="plan-features"><li>最多 5 个守护仓库</li><li>P0 紧急邮件秒推 + P1 周报巡检</li><li>Remote MCP 避坑指南 + AI 修复任务包</li><li>Slack / 飞书 / 钉钉 Webhook</li></ul>
-      <div class="plan-ctas"><a class="btn-solid" href="https://buy.stripe.com/4gMaEY4pwglL76D0Rwb7y0e" target="_blank" rel="noopener noreferrer">开通 Pro — $49 一年通行证（支持微信支付）</a><a class="btn-outline" href="https://buy.stripe.com/4gM00k8FM1qRcqXdEib7y0a" target="_blank" rel="noopener noreferrer">按月订阅 — $9/月</a></div>
+      <div class="plan-ctas"><a class="btn-solid" href="https://buy.stripe.com/4gMaEY4pwglL76D0Rwb7y0e?locale=zh" target="_blank" rel="noopener noreferrer" data-pro-buy>开通 Pro — $49 一年通行证（支持微信支付）</a><a class="btn-outline" href="https://buy.stripe.com/4gM00k8FM1qRcqXdEib7y0a?locale=zh" target="_blank" rel="noopener noreferrer">按月订阅 — $9/月</a></div><p class="plan-trust">Stripe 安全支付（Visa / Mastercard / JCB / Apple Pay / Google Pay / 微信支付）· 一年通行证不自动续费 · 14 天无理由退款 · 账单抬头 Embertide Studio</p>
     </article>
 <article class="plan-card is-enterprise">
       
       <h3>团队与企业</h3><p class="plan-price">$249 · 一年通行证 · 或 $29/月</p><p>多仓库组合、CI 自动同步、团队共享 Key 与告警 Webhook；50+ 仓企业私有化可定制。</p>
       <ul class="plan-features"><li>最多 25 个守护仓库</li><li>5 行 GitHub Action CI 自动同步</li><li>极严零元数据隐私模式</li><li>团队共享 Key 与优先新栈情报响应</li></ul>
-      <div class="plan-ctas"><a class="btn-solid" href="https://buy.stripe.com/aFa9AUg8e3yZbmTeImb7y0f" target="_blank" rel="noopener noreferrer">开通 Team — $249 一年通行证（支持微信支付）</a><a class="btn-outline" href="https://buy.stripe.com/00wdRa5tA0mNcqXbwab7y0c" target="_blank" rel="noopener noreferrer">按月订阅 — $29/月</a></div>
+      <div class="plan-ctas"><a class="btn-solid" href="https://buy.stripe.com/aFa9AUg8e3yZbmTeImb7y0f?locale=zh" target="_blank" rel="noopener noreferrer">开通 Team — $249 一年通行证（支持微信支付）</a><a class="btn-outline" href="https://buy.stripe.com/00wdRa5tA0mNcqXbwab7y0c?locale=zh" target="_blank" rel="noopener noreferrer">按月订阅 — $29/月</a></div><p class="plan-trust">Stripe 安全支付（Visa / Mastercard / JCB / Apple Pay / Google Pay / 微信支付）· 一年通行证不自动续费 · 14 天无理由退款 · 账单抬头 Embertide Studio</p>
     </article></div>
       <p class="plan-billing-note">年付为一次性「一年通行证」（不自动续费，支持微信支付与银行卡），月付为自动续费订阅。Stripe 付款成功后数秒内将专属 API Key 发送至邮箱，随时管理账单与发票： <a href="https://billing.stripe.com/p/login/14A4gAg8e1qR3Ur43Ib7y00" target="_blank" rel="noopener noreferrer">Stripe 客户门户</a> · 相关条款： <a href="/zh/legal/terms/">服务条款</a> · <a href="/zh/legal/privacy/">隐私政策</a> · <a href="/zh/legal/refund/">14 天退款政策</a>.</p>
+    </section>
+    <section id="faq" class="pro-faq">
+      <h2>订阅前常见问题</h2>
+      <div class="guide-faq"><details class="faq-item" style="--c:var(--tomato)" open>
+        <summary>一年通行证会自动续费吗？重复购买怎么算？</summary>
+        <p>不会自动续费。$49 Pro 与 $249 Team 一年通行证均为一次性买断 365 天；到期前使用同一邮箱再次购买，系统会自动在剩余天数基础上顺延 365 天。</p>
+      </details>
+<details class="faq-item" style="--c:var(--sun)">
+        <summary>Stripe 付款后会收到发票/收据吗？账单抬头为什么显示 Embertide Studio？</summary>
+        <p>付款确认后 Stripe 会自动发送明细收据与可下载的 PDF Invoice 至下单邮箱。Embertide Studio 是 ArchRay 的官方发行主体，因此银行账单与发票抬头会显示该名称。</p>
+      </details>
+<details class="faq-item" style="--c:var(--mint)">
+        <summary>14 天无理由全额退款怎么申请？</summary>
+        <p>购买后 14 个自然日内使用下单邮箱发送邮件至 pro@archray.dev（或附带 Stripe 收据号），我们会在 2 个工作日内通过 Stripe 原路退回 100% 款项。</p>
+      </details>
+<details class="faq-item" style="--c:var(--sky)">
+        <summary>接入 Pro 会上传源代码或本地密钥吗？</summary>
+        <p>绝对不会。云端巡检只同步脱敏后的公开包生态、包名与版本号，接口层强制拦截源码、本地路径与 .env 密钥；极严模式连修复提示词都在纯本地拼装。</p>
+      </details></div>
     </section>
     <section id="connect">
       <h2>三端极速接入</h2>
@@ -279,9 +339,9 @@
         <a href="mailto:pro@archray.dev">pro@archray.dev</a>
       </nav>
       <span class="footer-copy">作者 <a class="maker" href="https://davidyin.dev" target="_blank" rel="author noopener noreferrer">David Yin</a> · MIT 开源项目 · 3D/2D 架构可视化、健康度评分与第三方漏洞诊断</span>
-      <span class="footer-fn">本地 CLI 与视图 100% 离线运行 · 云端持续巡检与修复包由 Pro 提供</span>
+      <span class="footer-fn">本地 CLI 与视图 100% 离线运行 · 云端持续巡检与修复包由 Pro 提供 · 同系列工具：<a class="eco-link" href="https://initarch.com/" target="_blank" rel="noopener">InitArch</a>（AI 写代码前的 Day 0 架构顾问与可维护性守则 MCP）</span>
     </div>
   </footer>
-  <script src="/guides.js?v=077" defer></script>
+  <script src="/guides.js?v=079" defer></script>
 </body>
 </html>

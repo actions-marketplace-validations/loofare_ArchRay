@@ -10,6 +10,7 @@ ArchRay (https://archray.dev/) is an open-source (MIT) AI-first software archite
 - **Current Release**: v0.7.1
 - **License**: MIT Open Source
 - **Author**: David Yin (`hello@archray.dev`, `https://davidyin.dev`)
+- **Ecosystem Companion (Day 0 -> Day 2)**: [InitArch](https://initarch.com/) — Pre-build software architecture advisor and maintainability Cookbook MCP used before AI writes code; its generated architecture rules include a handoff hook to `npx -y @archray/mcp` once the codebase grows and needs zero-upload local health scoring and security posture audits.
 - **Official Website**: https://archray.dev/ (English default) · https://archray.dev/zh/ (Simplified Chinese)
 - **Live Sandbox**: https://archray.dev/demo
 - **Published JSON Schemas**: https://archray.dev/schema/v2/graph.json · https://archray.dev/schema/v2/view.json

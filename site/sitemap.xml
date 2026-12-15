@@ -121,14 +121,14 @@
     <priority>0.90</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://archray.dev/compare/mermaid-structurizr-eraser/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://archray.dev/zh/compare/mermaid-structurizr-eraser/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://archray.dev/ja/compare/mermaid-structurizr-eraser/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://archray.dev/ko/compare/mermaid-structurizr-eraser/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://archray.dev/de/compare/mermaid-structurizr-eraser/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://archray.dev/es/compare/mermaid-structurizr-eraser/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://archray.dev/compare/mermaid-structurizr-eraser/"/>
     <image:image>
       <image:loc>https://archray.dev/share-en.png</image:loc>
       <image:title>ArchRay vs Mermaid, Structurizr &amp; Eraser</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://archray.dev/images/demo-3d-en.webp</image:loc>
-      <image:title>ArchRay 3D Spatial Atrium interactive architecture map of FreshMart Commerce (5 layers, 16 modules, 19 directed edges)</image:title>
     </image:image>
   </url>
   <url>
@@ -138,14 +138,82 @@
     <priority>0.90</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://archray.dev/compare/mermaid-structurizr-eraser/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://archray.dev/zh/compare/mermaid-structurizr-eraser/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://archray.dev/ja/compare/mermaid-structurizr-eraser/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://archray.dev/ko/compare/mermaid-structurizr-eraser/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://archray.dev/de/compare/mermaid-structurizr-eraser/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://archray.dev/es/compare/mermaid-structurizr-eraser/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://archray.dev/compare/mermaid-structurizr-eraser/"/>
     <image:image>
       <image:loc>https://archray.dev/share.png</image:loc>
-      <image:title>ArchRay 对比 Mermaid、Structurizr 与 Eraser</image:title>
+      <image:title>ArchRay vs Mermaid, Structurizr &amp; Eraser</image:title>
     </image:image>
+  </url>
+  <url>
+    <loc>https://archray.dev/ja/compare/mermaid-structurizr-eraser/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://archray.dev/compare/mermaid-structurizr-eraser/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://archray.dev/zh/compare/mermaid-structurizr-eraser/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://archray.dev/ja/compare/mermaid-structurizr-eraser/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://archray.dev/ko/compare/mermaid-structurizr-eraser/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://archray.dev/de/compare/mermaid-structurizr-eraser/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://archray.dev/es/compare/mermaid-structurizr-eraser/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://archray.dev/compare/mermaid-structurizr-eraser/"/>
     <image:image>
-      <image:loc>https://archray.dev/images/demo-3d-zh.webp</image:loc>
-      <image:title>ArchRay 3D 空间全景架构图实景截图：鲜集电商（5 层、16 个模块、19 条有向边）</image:title>
+      <image:loc>https://archray.dev/share-en.png</image:loc>
+      <image:title>ArchRay vs Mermaid, Structurizr &amp; Eraser</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://archray.dev/ko/compare/mermaid-structurizr-eraser/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://archray.dev/compare/mermaid-structurizr-eraser/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://archray.dev/zh/compare/mermaid-structurizr-eraser/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://archray.dev/ja/compare/mermaid-structurizr-eraser/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://archray.dev/ko/compare/mermaid-structurizr-eraser/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://archray.dev/de/compare/mermaid-structurizr-eraser/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://archray.dev/es/compare/mermaid-structurizr-eraser/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://archray.dev/compare/mermaid-structurizr-eraser/"/>
+    <image:image>
+      <image:loc>https://archray.dev/share-en.png</image:loc>
+      <image:title>ArchRay vs Mermaid, Structurizr &amp; Eraser</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://archray.dev/de/compare/mermaid-structurizr-eraser/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://archray.dev/compare/mermaid-structurizr-eraser/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://archray.dev/zh/compare/mermaid-structurizr-eraser/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://archray.dev/ja/compare/mermaid-structurizr-eraser/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://archray.dev/ko/compare/mermaid-structurizr-eraser/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://archray.dev/de/compare/mermaid-structurizr-eraser/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://archray.dev/es/compare/mermaid-structurizr-eraser/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://archray.dev/compare/mermaid-structurizr-eraser/"/>
+    <image:image>
+      <image:loc>https://archray.dev/share-en.png</image:loc>
+      <image:title>ArchRay vs Mermaid, Structurizr &amp; Eraser</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://archray.dev/es/compare/mermaid-structurizr-eraser/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://archray.dev/compare/mermaid-structurizr-eraser/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://archray.dev/zh/compare/mermaid-structurizr-eraser/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://archray.dev/ja/compare/mermaid-structurizr-eraser/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://archray.dev/ko/compare/mermaid-structurizr-eraser/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://archray.dev/de/compare/mermaid-structurizr-eraser/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://archray.dev/es/compare/mermaid-structurizr-eraser/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://archray.dev/compare/mermaid-structurizr-eraser/"/>
+    <image:image>
+      <image:loc>https://archray.dev/share-en.png</image:loc>
+      <image:title>ArchRay vs Mermaid, Structurizr &amp; Eraser</image:title>
     </image:image>
   </url>
   <url>
@@ -558,6 +626,12 @@
       <image:title>AI 依赖升级防越界护栏</image:title>
     </image:image>
   </url>
+  <url><loc>https://archray.dev/</loc><lastmod>2026-12-12</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://archray.dev/zh/</loc><lastmod>2026-12-12</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://archray.dev/ja/</loc><lastmod>2026-12-12</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://archray.dev/ko/</loc><lastmod>2026-12-12</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://archray.dev/de/</loc><lastmod>2026-12-12</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://archray.dev/es/</loc><lastmod>2026-12-12</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://archray.dev/advisories/</loc></url>
   <url><loc>https://archray.dev/zh/advisories/</loc></url>
   <url><loc>https://archray.dev/ja/advisories/</loc></url>
@@ -610,12 +684,6 @@
   <url><loc>https://archray.dev/zh/advisories/nextjs/arc-2026-0122/</loc></url>
   <url><loc>https://archray.dev/advisories/astro/arc-2026-0123/</loc></url>
   <url><loc>https://archray.dev/zh/advisories/astro/arc-2026-0123/</loc></url>
-  <url><loc>https://archray.dev/</loc><lastmod>2026-12-12</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://archray.dev/zh/</loc><lastmod>2026-12-12</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://archray.dev/ja/</loc><lastmod>2026-12-12</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://archray.dev/ko/</loc><lastmod>2026-12-12</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://archray.dev/de/</loc><lastmod>2026-12-12</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://archray.dev/es/</loc><lastmod>2026-12-12</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://archray.dev/pro/</loc></url>
   <url><loc>https://archray.dev/zh/pro/</loc></url>
   <url><loc>https://archray.dev/ja/pro/</loc></url>

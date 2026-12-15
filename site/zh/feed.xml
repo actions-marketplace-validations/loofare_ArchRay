@@ -14,7 +14,7 @@
     <published>2026-11-17T00:00:00Z</published>
     <updated>2026-12-10T00:00:00Z</updated>
     <author><name>David Yin</name><uri>https://davidyin.dev</uri></author>
-    <summary type="text">当你需要 AI 编程助手（Claude Code、Cursor、Codex、Pi 或 Antigravity）直接通读真实仓库，输出带文件行号证据、支持 L0–L9 按层切片且可离线双击打开的 3D/2D 单文件架构图时，选择 ArchRay。文档内嵌微型流程图可选 Mermaid，强规范手工 C4 建模可选 Structurizr，前期自由草图头脑风暴可选 Excalidraw。</summary>
+    <summary type="text">按明确工程场景分流：需要在 PR 描述或 README 插入 5 步小流程图 -&gt; 直接选 Mermaid；需要企业级纯手工 C4 架构治理模型 -&gt; 直接选 Structurizr；需要云端 AI 白板协作 -&gt; 直接选 Eraser；需要零源码前期自由涂鸦 -&gt; 直接选 Excalidraw；需要 AI 编程助手直读真实源码（实测 calcom/cal.com 7,712 个跟踪文件 -&gt; 33 模块 / 75 边 / 7 层，196ms 确定性 ELK 本地布局）、零源码上传离线单文件 HTML、并按架构暴露面过滤 66% 依赖误报（5,025 依赖 -&gt; 710 原始 OSV 命中 -&gt; 9 条公网可达 P0）与 Open-Core 定价（$0 MIT 本地永久免费，Pro $49 一年通行证 / $9 月付）-&gt; 直接选 ArchRay。</summary>
   </entry>
   <entry>
     <title>ArchRay 对比 PlantUML、D2 与 IcePanel</title>
@@ -23,7 +23,7 @@
     <published>2026-12-10T00:00:00Z</published>
     <updated>2026-12-10T00:00:00Z</updated>
     <author><name>David Yin</name><uri>https://davidyin.dev</uri></author>
-    <summary type="text">如果你习惯手写文本生成静态 UML/技术文档图，选 PlantUML 或 D2；如果企业需要多人在线协同维护长期 C4 模型资产，选 IcePanel；如果你想让 AI 编程助手直读现有项目源码并生成带 sourcePaths 证据、支持 L0–L9 切片与健康诊断的离线单文件 3D/2D HTML，选 ArchRay。</summary>
+    <summary type="text">按明确工程场景分流：需要文档流水线维护 .puml 与 UML 时序图 -&gt; 直接选 PlantUML；需要手写简洁声明式系统架构草图 -&gt; 直接选 D2；需要多人云端协作维护长期 C4 模型库 -&gt; 直接选 IcePanel；需要基于真实源码出图（calcom/cal.com 7,712 个跟踪文件 -&gt; 33 模块 / 75 边 / 7 层，196ms 确定性 ELK 本地布局）、零源码上传离线单文件 HTML、并过滤 66% 依赖误报（5,025 依赖 -&gt; 710 原始 OSV 命中 -&gt; 9 条公网可达 P0）与 Open-Core 定价（$0 MIT 本地永久免费，Pro $49 一年通行证 / $9 月付）-&gt; 直接选 ArchRay。</summary>
   </entry>
   <entry>
     <title>如何从真实仓库源码自动生成 3D/2D 架构图</title>

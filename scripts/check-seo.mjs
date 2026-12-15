@@ -3,6 +3,7 @@
  * Comprehensive SEO + GEO integrity check across site/ and worker.mjs.
  * Run: node scripts/check-seo.mjs
  */
+import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -112,6 +113,8 @@ const REQUIRED_FILES = [
   'icon-maskable-512.png',
   'schema/v2/graph.json',
   'schema/v2/view.json',
+  'skill.md',
+  '.well-known/agent-skills/index.json',
   'images/demo-3d-en.webp',
   'images/demo-3d-zh.webp',
   'images/demo-2d-en.webp',
@@ -141,6 +144,49 @@ for (const [src, pub] of [['graph.schema.json', 'schema/v2/graph.json'], ['view.
   }
 }
 
+// Agent Skills Discovery v0.2.0 integrity check (`npx skills add https://archray.dev`).
+{
+  const skillPath = path.join(SITE, 'skill.md');
+  const indexPath = path.join(SITE, '.well-known', 'agent-skills', 'index.json');
+  if (existsSync(skillPath) && existsSync(indexPath)) {
+    const skillBytes = readFileSync(skillPath);
+    const skillText = skillBytes.toString('utf8');
+    if (skillText.includes('__ARCHRAY_CLI__')) {
+      fail('site/skill.md contains unresolved __ARCHRAY_CLI__ placeholder');
+    }
+    const fmMatch = skillText.match(/^---\n([\s\S]*?)\n---\n/);
+    if (!fmMatch) {
+      fail('site/skill.md is missing valid YAML frontmatter');
+    } else {
+      const fm = fmMatch[1];
+      if (!/^name:\s*archray\s*$/m.test(fm)) fail('site/skill.md frontmatter missing "name: archray"');
+      if (!/^description:\s*\S+/m.test(fm)) fail('site/skill.md frontmatter missing "description:"');
+      if (!/^license:\s*MIT\s*$/m.test(fm)) fail('site/skill.md frontmatter missing "license: MIT"');
+    }
+    try {
+      const idx = JSON.parse(readFileSync(indexPath, 'utf8'));
+      const expectedSchema = 'https://schemas.agentskills.io/discovery/0.2.0/schema.json';
+      if (idx.$schema !== expectedSchema) {
+        fail(`site/.well-known/agent-skills/index.json $schema "${idx.$schema}" !== "${expectedSchema}"`);
+      }
+      const entry = Array.isArray(idx.skills) ? idx.skills.find((s) => s && s.name === 'archray') : null;
+      if (!entry) {
+        fail('site/.well-known/agent-skills/index.json missing skill entry "archray"');
+      } else {
+        if (entry.type !== 'skill-md') fail(`agent-skills archray type "${entry.type}" !== "skill-md"`);
+        if (entry.url !== `${ORIGIN}/skill.md`) fail(`agent-skills archray url "${entry.url}" !== "${ORIGIN}/skill.md"`);
+        if (!entry.description || !String(entry.description).trim()) fail('agent-skills archray entry missing description');
+        const expectedDigest = `sha256:${createHash('sha256').update(skillBytes).digest('hex')}`;
+        if (entry.digest !== expectedDigest) {
+          fail(`agent-skills archray digest "${entry.digest}" !== "${expectedDigest}" — run \`npm run gen:skills\``);
+        }
+      }
+    } catch (e) {
+      fail(`site/.well-known/agent-skills/index.json invalid JSON (${e.message})`);
+    }
+  }
+}
+
 if (existsSync(path.join(SITE, 'en', 'index.html'))) {
   fail('Deprecated site/en/index.html still exists — remove it so /en/ uses HTTP 301 _redirects.');
 }
@@ -157,7 +203,7 @@ if (!/Strict-Transport-Security:\s*max-age=\d+/i.test(headersTxt)) {
 if (!/^\/assets\/\*/m.test(headersTxt) || !/immutable/.test(headersTxt)) {
   fail('site/_headers missing immutable cache policy for /assets/*.');
 }
-for (const hdrSection of ['/images/*', '/feed.xml', '/zh/feed.xml', '/changelog/*', '/zh/changelog/*']) {
+for (const hdrSection of ['/images/*', '/feed.xml', '/zh/feed.xml', '/changelog/*', '/zh/changelog/*', '/skill.md', '/.well-known/agent-skills/*']) {
   if (!headersTxt.includes(hdrSection)) fail(`site/_headers missing section for ${hdrSection}`);
 }
 
@@ -319,7 +365,7 @@ for (const file of htmlFiles) {
   if (h1Count !== 1) fail(`${rel}: expected 1 <h1>, got ${h1Count}`);
 
   // Check raw markdown backticks in guide text nodes (outside <pre>/<code>)
-  if (rel.startsWith('guides/') || rel.startsWith('compare/') || rel.startsWith('changelog/') || rel.startsWith('zh/guides/') || rel.startsWith('zh/compare/') || rel.startsWith('zh/changelog/')) {
+  if (/^(?:(?:zh|ja|ko|de|es)\/)?(?:guides|compare|changelog)\//.test(rel)) {
     const noPre = headAndBodyNoScripts.replace(/<pre\b[^>]*>[\s\S]*?<\/pre>/gi, '');
     if (/`/.test(noPre)) {
       fail(`${rel}: contains raw markdown backticks outside <pre>`);
@@ -477,7 +523,9 @@ for (const extraPublic of [
   `${ORIGIN}/zh/feed.xml`,
   `${ORIGIN}/llms.txt`,
   `${ORIGIN}/llms-full.txt`,
-  `${ORIGIN}/llms-zh.txt`
+  `${ORIGIN}/llms-zh.txt`,
+  `${ORIGIN}/skill.md`,
+  `${ORIGIN}/.well-known/agent-skills/index.json`
 ]) {
   publicRoutes.add(extraPublic);
 }
