@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "name": "archray-mcp",
+  "description": "Local-first 3D/2D codebase architecture maps, 0-100 health scores, blast-radius impact, and exposure-aware security upgrade advisories from archray.dev (zero source upload).",
+  "transports": [
+    {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@archray/mcp"
+      ]
+    },
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.archray.dev/mcp"
+    }
+  ],
+  "registry": "io.github.loofare/archray",
+  "repository": "https://github.com/loofare/ArchRay",
+  "llms_txt": "https://archray.dev/llms.txt",
+  "server_card": "https://archray.dev/.well-known/mcp/server-card.json",
+  "tools": [
+    "get_architecture",
+    "get_impact",
+    "list_structure_issues",
+    "audit_dependencies",
+    "render_diagram",
+    "check_upgrade_advisories",
+    "get_upgrade_playbook",
+    "get_ecosystem_briefing"
+  ]
+}

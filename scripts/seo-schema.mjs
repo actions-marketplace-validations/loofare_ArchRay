@@ -7,6 +7,7 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { PERSON_ID, RELATED_SOFTWARE } from './site-chrome.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -39,11 +40,11 @@ export function baseEntities({ isZh = false, dateModified = TODAY, imageUrl } = 
         ? 'AI 优先的分层空间架构可视化工具：从真实仓库源码生成可分层、可交互、可离线分享的 3D/2D 单文件 HTML 架构图。'
         : 'AI-first layered architecture visualiser that turns real repository source into offline 3D/2D single-file HTML maps with file-and-line evidence.',
       inLanguage: isZh ? ['zh-CN', 'en'] : ['en', 'zh-CN'],
-      publisher: { '@id': `${ORIGIN}/#person` }
+      publisher: { '@id': PERSON_ID }
     },
     {
       '@type': 'Person',
-      '@id': `${ORIGIN}/#person`,
+      '@id': PERSON_ID,
       name: 'David Yin',
       url: 'https://davidyin.dev',
       email: 'hello@archray.dev',
@@ -77,7 +78,8 @@ export function baseEntities({ isZh = false, dateModified = TODAY, imageUrl } = 
         price: '0',
         priceCurrency: 'USD'
       },
-      author: { '@id': `${ORIGIN}/#person` },
+      author: { '@id': PERSON_ID },
+      isRelatedTo: RELATED_SOFTWARE,
       featureList: isZh
         ? [
             'L0-L9 十层 3D 空间透视与 2D Bento 确定性架构图',
@@ -359,8 +361,8 @@ export function buildGuideGraph({
       inLanguage: page.lang,
       datePublished,
       dateModified,
-      author: { '@id': `${ORIGIN}/#person` },
-      publisher: { '@id': `${ORIGIN}/#person` },
+      author: { '@id': PERSON_ID },
+      publisher: { '@id': PERSON_ID },
       about: { '@id': `${ORIGIN}/#software` },
       isPartOf: { '@id': `${ORIGIN}/#website` },
       mainEntityOfPage: { '@id': webPageId },

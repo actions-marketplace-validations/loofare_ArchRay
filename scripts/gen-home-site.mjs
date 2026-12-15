@@ -8,7 +8,7 @@
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { ASSET_VER, ORIGIN, STRIPE_PORTAL, esc, footer, head, header, LANGS, LANG_ORDER, langMeta } from './site-chrome.mjs';
+import { ASSET_VER, ORIGIN, PERSON_ID, PERSON_NODE, RELATED_SOFTWARE, STRIPE_PORTAL, esc, footer, head, header, LANGS, LANG_ORDER, langMeta } from './site-chrome.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = path.join(ROOT, 'site');
@@ -99,15 +99,9 @@ function graph(lang) {
         url: `${ORIGIN}/`,
         name: 'ArchRay',
         inLanguage: LANG_ORDER.map((k) => LANGS[k].code),
-        publisher: { '@id': `${ORIGIN}/#person` },
+        publisher: { '@id': PERSON_ID },
       },
-      {
-        '@type': 'Person',
-        '@id': `${ORIGIN}/#person`,
-        name: 'David Yin',
-        url: 'https://davidyin.dev',
-        sameAs: ['https://github.com/loofare'],
-      },
+      PERSON_NODE,
       {
         '@type': 'SoftwareApplication',
         '@id': `${ORIGIN}/#software`,
@@ -116,7 +110,8 @@ function graph(lang) {
         operatingSystem: 'macOS, Linux, Windows',
         softwareVersion: '0.7.1',
         url: `${ORIGIN}/`,
-        author: { '@id': `${ORIGIN}/#person` },
+        author: { '@id': PERSON_ID },
+        isRelatedTo: RELATED_SOFTWARE,
       },
       {
         '@type': 'WebPage',

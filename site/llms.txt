@@ -35,7 +35,7 @@
 ## Key Facts (v0.7.1)
 
 - **Creator**: David Yin ([davidyin.dev](https://davidyin.dev))
-- **Ecosystem Companion (Day 0 -> Day 2)**: [InitArch](https://initarch.com/) — Pre-build software architecture advisor & maintainability Cookbook MCP before AI writes code; once a codebase matures, pair with ArchRay (`npx -y @archray/mcp`) for zero-upload local 3D/2D maps, health scores, and security posture audits (InitArch-generated conventions pre-wire the ArchRay handoff)
+- **Developer Ecosystem (Day 0 -> Day 1 -> Day 2)**: [InitArch](https://initarch.com/) (Day 0 pre-build software architecture advisor & maintainability Cookbook MCP before AI writes code) · [LLMWorth](https://llmworth.com/) (Day 1 LLM API pricing comparison, token cost calculator & coding model benchmarks) · ArchRay (Day 2 zero-upload local 3D/2D maps, health scores, and security guard via `npx -y @archray/mcp`)
 - **Repository**: [github.com/loofare/ArchRay](https://github.com/loofare/ArchRay)
 - **License**: MIT (free, zero telemetry, zero cookies)
 - **Requirements**: Node.js 20+, `curl`, `tar` (Git Bash / WSL supported on Windows)
