@@ -87,7 +87,7 @@ export const EXTRA_HUBS = [
         cat: 'comparison',
         heading: 'アーキテクチャ図ツール比較',
         rows: [
-          { href: '/compare/mermaid-structurizr-eraser/', title: 'ArchRay vs Mermaid・Structurizr・Eraser・Draw.io', desc: 'ソース根拠、決定論的 ELK レイアウト、オフライン性の徹底比較。', date: LASTMOD },
+          { href: '/ja/compare/mermaid-structurizr-eraser/', isNative: true, title: 'ArchRay vs Mermaid・Structurizr・Eraser・Draw.io', desc: 'ソース根拠、決定論的 ELK レイアウト、オフライン性の徹底比較。', date: LASTMOD },
           { href: '/compare/plantuml-d2-icepanel/', title: 'ArchRay vs PlantUML・D2・IcePanel', desc: 'テキスト DSL とクラウド C4 ツールとの適用境界を整理。', date: LASTMOD },
         ],
       },
@@ -150,7 +150,7 @@ export const EXTRA_HUBS = [
         cat: 'comparison',
         heading: '아키텍처 다이어그램 도구 비교',
         rows: [
-          { href: '/compare/mermaid-structurizr-eraser/', title: 'ArchRay vs Mermaid, Structurizr, Eraser & Draw.io', desc: '소스 증거, 결정론적 ELK 레이아웃, 오프라인 프라이버시 비교.', date: LASTMOD },
+          { href: '/ko/compare/mermaid-structurizr-eraser/', isNative: true, title: 'ArchRay vs Mermaid, Structurizr, Eraser & Draw.io', desc: '소스 증거, 결정론적 ELK 레이아웃, 오프라인 프라이버시 비교.', date: LASTMOD },
           { href: '/compare/plantuml-d2-icepanel/', title: 'ArchRay vs PlantUML, D2 & IcePanel', desc: '텍스트 DSL 및 호스팅 C4 모델링 도구와의 적합성 비교.', date: LASTMOD },
         ],
       },
@@ -213,7 +213,7 @@ export const EXTRA_HUBS = [
         cat: 'comparison',
         heading: 'Vergleich von Diagramm-Tools',
         rows: [
-          { href: '/compare/mermaid-structurizr-eraser/', title: 'ArchRay vs Mermaid, Structurizr, Eraser & Draw.io', desc: 'Quellcode-Nachweise, deterministisches ELK-Layout und Offline-Betrieb.', date: LASTMOD },
+          { href: '/de/compare/mermaid-structurizr-eraser/', isNative: true, title: 'ArchRay vs Mermaid, Structurizr, Eraser & Draw.io', desc: 'Quellcode-Nachweise, deterministisches ELK-Layout und Offline-Betrieb.', date: LASTMOD },
           { href: '/compare/plantuml-d2-icepanel/', title: 'ArchRay vs PlantUML, D2 & IcePanel', desc: 'Wann Text-DSL oder Cloud-C4 besser passt und wo ArchRay punktet.', date: LASTMOD },
         ],
       },
@@ -276,7 +276,7 @@ export const EXTRA_HUBS = [
         cat: 'comparison',
         heading: 'Comparativas de Herramientas',
         rows: [
-          { href: '/compare/mermaid-structurizr-eraser/', title: 'ArchRay vs Mermaid, Structurizr, Eraser y Draw.io', desc: 'Comparativa de evidencia en código, layout ELK determinista y modo offline.', date: LASTMOD },
+          { href: '/es/compare/mermaid-structurizr-eraser/', isNative: true, title: 'ArchRay vs Mermaid, Structurizr, Eraser y Draw.io', desc: 'Comparativa de evidencia en código, layout ELK determinista y modo offline.', date: LASTMOD },
           { href: '/compare/plantuml-d2-icepanel/', title: 'ArchRay vs PlantUML, D2 e IcePanel', desc: 'Cuándo elegir DSL de texto, C4 en la nube o extracción con agentes IA.', date: LASTMOD },
         ],
       },

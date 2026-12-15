@@ -116,6 +116,48 @@
           "item": "https://archray.dev/ko/pro/"
         }
       ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://archray.dev/ko/pro/#faq",
+      "inLanguage": "ko",
+      "mainEntityOfPage": {
+        "@id": "https://archray.dev/ko/pro/#webpage"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "1년 패스는 자동 갱신되나요? 재구매 시 기간은 어떻게 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "자동 갱신되지 않습니다. $49 Pro와 $249 Team 1년 패스는 365일 일회성 결제이며, 동일 이메일로 다시 구매하면 기존 만료일에서 +365일이 자동 연장됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Stripe 영수증과 인보이스가 발급되나요? 왜 Embertide Studio로 표시되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "결제 즉시 Stripe에서 영수증과 PDF 인보이스가 이메일로 자동 발송됩니다. Embertide Studio는 ArchRay의 공식 스튜디오 법인 명의로 카드 명세서와 인보이스에 표시됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "14일 무조건 환불은 어떻게 신청하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "결제 후 14일 이내에 결제 이메일로 pro@archray.dev에 요청하시면 영업일 기준 2일 이내에 Stripe를 통해 100% 전액 환불해 드립니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "소스 코드나 시크릿이 클라우드로 업로드되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "절대 업로드되지 않습니다. 공개 패키지 이름과 버전만 대조하며 소스 코드, 로컬 경로, .env 및 비밀 키는 서버로 전송되지 않습니다."
+          }
+        }
+      ]
     }
   ]
 }</script>
@@ -123,10 +165,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@500;700;900&display=swap" rel="stylesheet" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@500;700;900&display=swap" rel="stylesheet" /></noscript>
-  <link rel="stylesheet" href="/styles/tokens.css?v=078" />
-  <link rel="stylesheet" href="/styles/site.css?v=078" />
-  <link rel="stylesheet" href="/styles/guides.css?v=078" />
-  <link rel="stylesheet" href="/styles/advisories.css?v=078" />
+  <link rel="stylesheet" href="/styles/tokens.css?v=079" />
+  <link rel="stylesheet" href="/styles/site.css?v=079" />
+  <link rel="stylesheet" href="/styles/guides.css?v=079" />
+  <link rel="stylesheet" href="/styles/advisories.css?v=079" />
   
 </head>
 <body>
@@ -174,16 +216,15 @@
       <div class="scroll-progress-bar" id="scrollProgressBar" aria-hidden="true"></div>
     </div>
   </header>
-  <main id="main" class="wrap guide-main">
+  <main id="main" class="wrap guide-main pro-main">
     <nav class="guide-crumb" aria-label="이동 경로"><a href="/ko/">ArchRay</a><span class="guide-crumb-sep" aria-hidden="true">›</span><span aria-current="page">요금제</span></nav>
     <section class="pro-hero">
-      <span class="eyebrow">소스 업로드 없음 · 14일 환불 보장</span>
       <h1>무료 로컬 기반에 지속적이고 프라이빗한 업그레이드 인텔리전스를 더하세요.</h1>
       <p class="guide-lead">ArchRay Local은 MIT 오픈 소스로 기업 내부에서도 무료입니다. Pro와 Team은 클라우드에서 검증과 우선순위화를 수행하며 소스는 업로드하지 않습니다.</p>
       <ul class="pts"><li style="--c:var(--sun)">소스 업로드 없음</li><li style="--c:var(--mint)">P0 즉시, P1 주간</li><li style="--c:var(--sky)">14일 환불 보장</li></ul>
       <div class="pro-actions">
-        <a class="btn primary" href="#plans">요금제 보기</a>
-        <a class="btn" href="/ko/advisories/">검증된 보안 공지 보기</a>
+        <a class="btn primary" href="https://buy.stripe.com/4gMaEY4pwglL76D0Rwb7y0e?locale=ko" target="_blank" rel="noopener noreferrer" data-pro-hero-buy>Pro 1년 패스 — $49 (1회 결제)</a>
+        <a class="btn" href="#plans">요금제 보기</a>
       </div>
     </section>
     <section id="plans">
@@ -198,15 +239,34 @@
       <span class="plan-badge">Early Bird</span>
       <h3>Pro</h3><p class="plan-price">$49 · 1년 패스 (얼리버드) · 또는 $9/월</p><p>소스 업로드 없이 지속적인 취약점 모니터링과 가드레일 AI 수정 팩을 받습니다.</p>
       <ul class="plan-features"><li>최대 5개 저장소 지속 가드</li><li>P0 즉시 이메일 + P1 주간 순찰</li><li>Remote MCP 플레이북 + AI 수정 팩</li><li>Slack / Feishu / DingTalk 웹훅</li></ul>
-      <div class="plan-ctas"><a class="btn-solid" href="https://buy.stripe.com/4gMaEY4pwglL76D0Rwb7y0e" target="_blank" rel="noopener noreferrer">Pro 1년 패스 — $49 (1회 결제)</a><a class="btn-outline" href="https://buy.stripe.com/4gM00k8FM1qRcqXdEib7y0a" target="_blank" rel="noopener noreferrer">월간 구독 — $9/월</a></div>
+      <div class="plan-ctas"><a class="btn-solid" href="https://buy.stripe.com/4gMaEY4pwglL76D0Rwb7y0e?locale=ko" target="_blank" rel="noopener noreferrer" data-pro-buy>Pro 1년 패스 — $49 (1회 결제)</a><a class="btn-outline" href="https://buy.stripe.com/4gM00k8FM1qRcqXdEib7y0a?locale=ko" target="_blank" rel="noopener noreferrer">월간 구독 — $9/월</a></div><p class="plan-trust">Stripe 안전 결제(Visa · Mastercard · JCB · Apple/Google Pay · WeChat Pay) · 1년 패스 자동 갱신 없음 · 14일 전액 환불 · 청구 명의 Embertide Studio</p>
     </article>
 <article class="plan-card is-enterprise">
       
       <h3>Team &amp; Enterprise</h3><p class="plan-price">$249 · 1년 패스 · 또는 $29/월</p><p>다중 저장소, CI SBOM 동기화, 공유 팀 키, 웹훅. 50+ 저장소 엔터프라이즈 별도 문의.</p>
       <ul class="plan-features"><li>최대 25개 저장소 지속 가드</li><li>5줄 GitHub Action CI SBOM 동기화</li><li>엄격 제로 메타데이터 모드</li><li>팀 공유 키 + 우선 트리아지</li></ul>
-      <div class="plan-ctas"><a class="btn-solid" href="https://buy.stripe.com/aFa9AUg8e3yZbmTeImb7y0f" target="_blank" rel="noopener noreferrer">Team 1년 패스 — $249 (1회 결제)</a><a class="btn-outline" href="https://buy.stripe.com/00wdRa5tA0mNcqXbwab7y0c" target="_blank" rel="noopener noreferrer">월간 구독 — $29/월</a></div>
+      <div class="plan-ctas"><a class="btn-solid" href="https://buy.stripe.com/aFa9AUg8e3yZbmTeImb7y0f?locale=ko" target="_blank" rel="noopener noreferrer">Team 1년 패스 — $249 (1회 결제)</a><a class="btn-outline" href="https://buy.stripe.com/00wdRa5tA0mNcqXbwab7y0c?locale=ko" target="_blank" rel="noopener noreferrer">월간 구독 — $29/월</a></div><p class="plan-trust">Stripe 안전 결제(Visa · Mastercard · JCB · Apple/Google Pay · WeChat Pay) · 1년 패스 자동 갱신 없음 · 14일 전액 환불 · 청구 명의 Embertide Studio</p>
     </article></div>
       <p class="plan-billing-note">연간은 1회 결제「1년 패스」(자동 갱신 없음 · 카드/WeChat Pay 지원), 월간은 자동 갱신 구독입니다. 결제 직후 전용 API 키가 이메일로 발송됩니다. 관리 및 인보이스: <a href="https://billing.stripe.com/p/login/14A4gAg8e1qR3Ur43Ib7y00" target="_blank" rel="noopener noreferrer">Stripe 고객 포털</a> · 약관: <a href="/legal/terms/">이용약관</a> · <a href="/legal/privacy/">개인정보</a> · <a href="/legal/refund/">14일 환불 정책</a>.</p>
+    </section>
+    <section id="faq" class="pro-faq">
+      <h2>구독 전 자주 묻는 질문</h2>
+      <div class="guide-faq"><details class="faq-item" style="--c:var(--tomato)" open>
+        <summary>1년 패스는 자동 갱신되나요? 재구매 시 기간은 어떻게 되나요?</summary>
+        <p>자동 갱신되지 않습니다. $49 Pro와 $249 Team 1년 패스는 365일 일회성 결제이며, 동일 이메일로 다시 구매하면 기존 만료일에서 +365일이 자동 연장됩니다.</p>
+      </details>
+<details class="faq-item" style="--c:var(--sun)">
+        <summary>Stripe 영수증과 인보이스가 발급되나요? 왜 Embertide Studio로 표시되나요?</summary>
+        <p>결제 즉시 Stripe에서 영수증과 PDF 인보이스가 이메일로 자동 발송됩니다. Embertide Studio는 ArchRay의 공식 스튜디오 법인 명의로 카드 명세서와 인보이스에 표시됩니다.</p>
+      </details>
+<details class="faq-item" style="--c:var(--mint)">
+        <summary>14일 무조건 환불은 어떻게 신청하나요?</summary>
+        <p>결제 후 14일 이내에 결제 이메일로 pro@archray.dev에 요청하시면 영업일 기준 2일 이내에 Stripe를 통해 100% 전액 환불해 드립니다.</p>
+      </details>
+<details class="faq-item" style="--c:var(--sky)">
+        <summary>소스 코드나 시크릿이 클라우드로 업로드되나요?</summary>
+        <p>절대 업로드되지 않습니다. 공개 패키지 이름과 버전만 대조하며 소스 코드, 로컬 경로, .env 및 비밀 키는 서버로 전송되지 않습니다.</p>
+      </details></div>
     </section>
     <section id="connect">
       <h2>세 가지 연결 방식</h2>
@@ -264,7 +324,7 @@
       <nav class="footer-links" aria-label="Footer navigation">
         <a href="/ko/">홈</a>
         <a href="/ko/guides/">가이드</a>
-        <a href="/compare/mermaid-structurizr-eraser/">비교</a>
+        <a href="/ko/compare/mermaid-structurizr-eraser/">비교</a>
         <a href="/changelog/">변경 내역</a>
         <a href="/ko/advisories/">보안 인텔리전스</a>
         <a href="/ko/pro/">상용 플랜</a>
@@ -282,6 +342,6 @@
       <span class="footer-fn">로컬 CLI는 100% 오프라인 실행 · 클라우드 지속 가드는 Pro 제공 · 패밀리 도구: <a class="eco-link" href="https://initarch.com/" target="_blank" rel="noopener">InitArch</a> (AI 코딩 전 Day 0 아키텍처 어드바이저 MCP)</span>
     </div>
   </footer>
-  <script src="/guides.js?v=078" defer></script>
+  <script src="/guides.js?v=079" defer></script>
 </body>
 </html>

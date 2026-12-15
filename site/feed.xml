@@ -14,7 +14,7 @@
     <published>2026-11-17T00:00:00Z</published>
     <updated>2026-12-10T00:00:00Z</updated>
     <author><name>David Yin</name><uri>https://davidyin.dev</uri></author>
-    <summary type="text">Choose ArchRay when you want your AI coding agent (Claude Code, Cursor, Codex, Pi, or Antigravity) to verify real source code and produce an offline, single-file 3D/2D architecture map with file:line citations and ELK port routing. Choose Mermaid for quick README snippets, Structurizr for manually governed formal C4 models, and Excalidraw for freehand whiteboarding.</summary>
+    <summary type="text">Choose by concrete scenario: Need quick inline PR sequence sketches -&gt; Choose Mermaid. Need formal hand-governed C4 models -&gt; Choose Structurizr. Need cloud AI whiteboarding -&gt; Choose Eraser. Need freehand greenfield sketching -&gt; Choose Excalidraw. Need your AI coding agent to verify real source code (7,712 tracked files -&gt; 33 modules, 75 edges, 7 layers in 196ms ELK local layout), filter 66% of dependency noise (5,025 dependencies -&gt; 710 raw OSV matches -&gt; 9 reachable P0), and deliver an offline single-file HTML map at $0 MIT forever free (Pro $49 1-Year Pass / $9/mo) -&gt; Choose ArchRay.</summary>
   </entry>
   <entry>
     <title>ArchRay vs PlantUML, D2 &amp; IcePanel</title>
@@ -23,7 +23,7 @@
     <published>2026-12-10T00:00:00Z</published>
     <updated>2026-12-10T00:00:00Z</updated>
     <author><name>David Yin</name><uri>https://davidyin.dev</uri></author>
-    <summary type="text">Choose PlantUML or D2 when you hand-write static specification diagrams inside docs pipelines. Choose IcePanel when your enterprise team wants a hosted multi-user C4 modeling SaaS. Choose ArchRay when you want your AI coding agent to extract verified sourcePaths directly from an existing repo and compile an offline 3D/2D HTML map with health and replaceability insights.</summary>
+    <summary type="text">Choose by concrete scenario: Need CI UML or .puml specification docs -&gt; Choose PlantUML. Need clean hand-written declarative system diagrams -&gt; Choose D2. Need a hosted multi-team C4 modeling registry -&gt; Choose IcePanel. Need source-backed 3D/2D maps from real code (7,712 tracked files -&gt; 33 modules / 75 edges / 7 layers in 196ms ELK local layout), zero source upload offline HTML, 66% CVE noise filtering (5,025 deps -&gt; 710 OSV -&gt; 9 reachable P0), and $0 MIT local forever free (Pro $49 1-Year Pass / $9/mo) -&gt; Choose ArchRay.</summary>
   </entry>
   <entry>
     <title>Generate an Architecture Diagram From a Codebase</title>

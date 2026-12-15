@@ -10,11 +10,15 @@ import { fileURLToPath } from 'node:url';
 import { DEMO_LASTMOD, INSTALL_CMD_BASE, LASTMOD, PAIR_BY_KEY, PAIRS, PAGES } from './guides-data.mjs';
 import { header as chromeHeader, footer as chromeFooter, fontUrl as chromeFontUrl, GUIDES_HUB_PAIR, LANGS, LANG_ORDER } from './site-chrome.mjs';
 import { EXTRA_HUBS, HUB_UI } from './guides-hub-i18n.mjs';
+import { COMPARE_I18N_UI, EXTRA_COMPARE_PAGES } from './compare-i18n.mjs';
 import { BRAND_ICON_COUNT, buildGuideGraph, FIRST_PUBLISHED, ORIGIN, plainText, TECH_HINT_COUNT, VERSION } from './seo-schema.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = path.join(ROOT, 'site');
-const ASSET_VER = '078';
+const ASSET_VER = '079';
+const COMPARE_PAIR = Object.fromEntries(
+  LANG_ORDER.map((k) => [k, `${ORIGIN}${LANGS[k].prefix || ''}/compare/mermaid-structurizr-eraser/`]),
+);
 
 function esc(value) {
   return String(value)
@@ -29,9 +33,12 @@ function inlineMarkup(value) {
   return esc(value).replace(/`([^`]+)`/g, '<code>$1</code>');
 }
 
-function codeBlock(label, code, isZh) {
+function codeBlock(label, code, langKeyOrZh) {
+  const copyLabel = typeof langKeyOrZh === 'string' && LANGS[langKeyOrZh]
+    ? LANGS[langKeyOrZh].copy
+    : langKeyOrZh ? '复制' : 'Copy';
   return `<div class="code-block">
-  <div class="code-head"><span>${esc(label)}</span><button type="button" class="code-copy-btn" data-copy-code>${isZh ? '复制' : 'Copy'}</button></div>
+  <div class="code-head"><span>${esc(label)}</span><button type="button" class="code-copy-btn" data-copy-code>${esc(copyLabel)}</button></div>
   <pre><code>${esc(code)}</code></pre>
 </div>`;
 }
@@ -66,9 +73,12 @@ function tableBlock(headers, rows, caption) {
 </div>`;
 }
 
-function faqSection(items, isZh) {
+function faqSection(items, langKeyOrZh) {
   if (!items || !items.length) return '';
-  const heading = isZh ? '常见问题' : 'Frequently Asked Questions';
+  const ui = typeof langKeyOrZh === 'string' && COMPARE_I18N_UI[langKeyOrZh]
+    ? COMPARE_I18N_UI[langKeyOrZh]
+    : langKeyOrZh ? COMPARE_I18N_UI.zh : COMPARE_I18N_UI.en;
+  const heading = ui.faqHeading;
   const rows = items.map((item, idx) => `<details class="faq-item"${idx === 0 ? ' open' : ''}>
   <summary>${inlineMarkup(item.q)}</summary>
   <p>${inlineMarkup(item.a)}</p>
@@ -104,17 +114,22 @@ function estimateWordCount(page) {
 const PAGE_INDEX = Object.fromEntries(PAGES.map((p) => [`${p.pairKey}:${p.lang}`, p]));
 
 function renderHtml(page) {
-  const isExtraHub = Boolean(page.langKey && page.rel);
-  const pair = isExtraHub ? null : PAIR_BY_KEY[page.pairKey];
+  const isExtraPage = Boolean(page.langKey && page.rel);
+  const pair = isExtraPage ? null : PAIR_BY_KEY[page.pairKey];
   const langKey = page.langKey || (page.lang === 'zh-CN' ? 'zh' : 'en');
   const isZh = langKey === 'zh';
   const isHub = page.kind === 'hub';
-  const relPath = isExtraHub ? page.rel : (isZh ? pair.zh : pair.en);
+  const isSixCompare = page.pairKey === 'compare';
+  const isSixLocale = isHub || isSixCompare;
+  const relPath = isExtraPage ? page.rel : (isZh ? pair.zh : pair.en);
   const canonicalUrl = `${ORIGIN}${relPath}`;
-  const enUrl = isHub ? GUIDES_HUB_PAIR.en : `${ORIGIN}${pair.en}`;
-  const zhUrl = isHub ? GUIDES_HUB_PAIR.zh : `${ORIGIN}${pair.zh}`;
-  const headerPair = isHub ? GUIDES_HUB_PAIR : { en: enUrl, zh: zhUrl };
+  const enUrl = isHub ? GUIDES_HUB_PAIR.en : isSixCompare ? COMPARE_PAIR.en : `${ORIGIN}${pair.en}`;
+  const zhUrl = isHub ? GUIDES_HUB_PAIR.zh : isSixCompare ? COMPARE_PAIR.zh : `${ORIGIN}${pair.zh}`;
+  const sixPair = isHub ? GUIDES_HUB_PAIR : isSixCompare ? COMPARE_PAIR : null;
+  const headerPair = sixPair || { en: enUrl, zh: zhUrl };
   const hubUi = HUB_UI[langKey] || HUB_UI.en;
+  const artUi = COMPARE_I18N_UI[langKey] || COMPARE_I18N_UI.en;
+  const prefix = LANGS[langKey]?.prefix || '';
   const ogImage = isZh ? `${ORIGIN}/share.png` : `${ORIGIN}/share-en.png`;
   const ogAlt = isZh
     ? 'ArchRay 分享卡：给代码库拍张立体架构透视图'
@@ -122,13 +137,7 @@ function renderHtml(page) {
 
   const fontUrl = chromeFontUrl(langKey);
 
-  const homeHref = isZh ? '/zh/' : '/';
-  const guidesHref = isZh ? '/zh/guides/' : '/guides/';
-  const compareHref = isZh ? '/zh/compare/mermaid-structurizr-eraser/' : '/compare/mermaid-structurizr-eraser/';
-  const changelogHref = isZh ? '/zh/changelog/' : '/changelog/';
-  const installHref = isZh ? '/zh/#install' : '/#install';
-  const advisoriesHref = isZh ? '/zh/advisories/' : '/advisories/';
-  const proHref = isZh ? '/zh/pro/' : '/pro/';
+  const installHref = `${prefix || ''}/#how`;
   const demoHref = isZh ? '/demo?locale=zh-CN' : '/demo';
   const feedHref = isZh ? `${ORIGIN}/zh/feed.xml` : `${ORIGIN}/feed.xml`;
   const datePublished = page.datePublished || FIRST_PUBLISHED;
@@ -168,13 +177,13 @@ function renderHtml(page) {
 
   if (isHub) {
     const sectionFilter = (sec) => sec.cat || (/安全|Security|MCP|守护|Guard|セキュリティ|보안|Seguridad/.test(sec.heading) ? 'security' : /对比|Comparison|比較|비교|Vergleich|Comparativa/.test(sec.heading) ? 'comparison' : /规范|Schema|Release|更新|日志|仕様|스펙|Spezifikation|Especificaciones/.test(sec.heading) ? 'release' : 'core');
-    const enBadge = isExtraHub ? '<span class="lang-tag-pill">EN</span>' : '';
+    const enBadge = isExtraPage ? '<span class="lang-tag-pill">EN</span>' : '';
     const sectionsHtml = page.sections.map((sec) => {
       const cat = sectionFilter(sec);
       const rows = sec.rows.map((r) => `<li class="hub-row" data-category="${cat}">
   <a class="hub-row-link" href="${esc(r.href)}">
     <div>
-      <span class="hub-row-title">${esc(r.title)}${enBadge}</span>
+      <span class="hub-row-title">${esc(r.title)}${r.isNative ? '' : enBadge}</span>
       <span class="hub-row-desc">${inlineMarkup(r.desc)}</span>
       <span class="hub-row-meta"><span>${esc(r.category || hubUi.catLabels[cat] || hubUi.catLabels.core)}</span><span>${esc(r.date || dateModified)}</span></span>
     </div>
@@ -222,10 +231,10 @@ function renderHtml(page) {
   } else {
     const tocItems = page.blocks.map((b) => `<li><a href="#${esc(b.id)}">${esc(plainText(b.heading))}</a></li>`);
     if (page.faqs && page.faqs.length) {
-      tocItems.push(`<li><a href="#faq">${isZh ? '常见问题' : 'FAQ'}</a></li>`);
+      tocItems.push(`<li><a href="#faq">${esc(artUi.faqLabel)}</a></li>`);
     }
-    tocHtml = `<aside class="guide-toc" aria-label="${isZh ? '本文目录' : 'On this page'}">
-  <div class="guide-toc-title">${isZh ? '本页目录' : 'On this page'}</div>
+    tocHtml = `<aside class="guide-toc" aria-label="${esc(artUi.toc)}">
+  <div class="guide-toc-title">${esc(artUi.toc)}</div>
   <ul>${tocItems.join('')}</ul>
 </aside>`;
 
@@ -236,7 +245,7 @@ function renderHtml(page) {
         : '';
       const fig = b.figure ? figureBlock(b.figure) : '';
       const tbl = b.table ? tableBlock(b.table.headers, b.table.rows, b.table.caption) : '';
-      const cd = b.code ? codeBlock(b.code.label, b.code.body, isZh) : '';
+      const cd = b.code ? codeBlock(b.code.label, b.code.body, langKey) : '';
       return `<section id="${esc(b.id)}">
   <h2>${inlineMarkup(b.heading)}</h2>
   ${ps}
@@ -247,30 +256,35 @@ function renderHtml(page) {
 </section>`;
     }).join('\n');
 
-    const relatedRows = (page.related || []).map((rk) => {
-      const target = PAGE_INDEX[`${rk}:${page.lang}`];
-      if (!target) return '';
-      const targetPath = isZh ? PAIR_BY_KEY[rk].zh : PAIR_BY_KEY[rk].en;
-      return `<a class="related-link" href="${esc(targetPath)}">
+    const relatedRows = Array.isArray(page.relatedLinks)
+      ? page.relatedLinks.map((rl) => `<a class="related-link" href="${esc(rl.href)}">
+  <span>${esc(rl.label)}</span>
+  <span>${esc(artUi.readGuide)}</span>
+</a>`).join('\n')
+      : (page.related || []).map((rk) => {
+        const target = PAGE_INDEX[`${rk}:${page.lang}`];
+        if (!target) return '';
+        const targetPath = isZh ? PAIR_BY_KEY[rk].zh : PAIR_BY_KEY[rk].en;
+        return `<a class="related-link" href="${esc(targetPath)}">
   <span>${esc(target.h1)}</span>
-  <span>${isZh ? '查看详情 →' : 'Read guide →'}</span>
+  <span>${esc(artUi.readGuide)}</span>
 </a>`;
-    }).join('\n');
+      }).join('\n');
 
     const ctaHtml = `<div class="guide-cta-band">
   <div>
-    <h2>${isZh ? '30 秒装入你的仓库实测' : 'Try ArchRay on your repository in 30 seconds'}</h2>
-    <p>${isZh ? '纯本地运行、零源码上传，支持 Claude Code、Cursor、Antigravity、Pi 与 Codex。' : '100% local CLI and single-file offline HTML across Claude Code, Cursor, Antigravity, Pi, and Codex.'}</p>
+    <h2>${esc(artUi.ctaTitle)}</h2>
+    <p>${esc(artUi.ctaDesc)}</p>
   </div>
   <div class="guide-cta-actions">
-    <a class="btn-ink" href="${esc(installHref)}">${isZh ? '获取安装命令' : 'Install ArchRay'} <span class="arrow-amber" aria-hidden="true">→</span></a>
-    <a class="btn-outline" href="${esc(demoHref)}">${isZh ? '体验 3D 沙盒' : 'Open Live Sandbox'}</a>
+    <a class="btn-ink" href="${esc(installHref)}">${esc(artUi.ctaInstall)} <span class="arrow-amber" aria-hidden="true">→</span></a>
+    <a class="btn-outline" href="${esc(demoHref)}">${esc(artUi.ctaDemo)}</a>
   </div>
 </div>`;
 
     const relatedHtml = relatedRows
       ? `<section style="margin-top: 44px;">
-  <h2>${isZh ? '继续阅读相关指南' : 'Related Guides & Reference'}</h2>
+  <h2>${esc(artUi.relatedHeading)}</h2>
   <div class="related-list">${relatedRows}</div>
 </section>`
       : '';
@@ -281,17 +295,17 @@ function renderHtml(page) {
     <p class="guide-lead">${inlineMarkup(page.lead)}</p>
     <div class="guide-meta">
       <span>ArchRay v${VERSION}</span>
-      <span><a href="https://davidyin.dev" target="_blank" rel="author noopener noreferrer">${isZh ? '作者：David Yin' : 'By David Yin'}</a></span>
-      <span><time datetime="${dateModified}">${isZh ? `更新于 ${dateModified}` : `Updated ${dateModified}`}</time></span>
+      <span><a href="https://davidyin.dev" target="_blank" rel="author noopener noreferrer">${esc(artUi.by)}</a></span>
+      <span><time datetime="${dateModified}">${esc(artUi.updated)} ${dateModified}</time></span>
       <span>MIT Open Source</span>
     </div>
-    <section class="answer-box" aria-label="${isZh ? '核心结论' : 'Direct answer'}">
-      <div class="answer-box-label">${isZh ? '核心结论 · 速览' : 'Direct Answer · Key Takeaway'}</div>
+    <section class="answer-box" aria-label="${esc(artUi.answerLabel)}">
+      <div class="answer-box-label">${esc(artUi.answerLabel)}</div>
       <p>${inlineMarkup(page.tldr)}</p>
     </section>
     ${extraLinksHtml}
     ${blocksHtml}
-    ${faqSection(page.faqs, isZh)}
+    ${faqSection(page.faqs, langKey)}
     ${ctaHtml}
     ${relatedHtml}
   </article>
@@ -320,7 +334,7 @@ function renderHtml(page) {
   <meta property="og:url" content="${canonicalUrl}" />
   <meta property="og:site_name" content="ArchRay" />
   <meta property="og:locale" content="${LANGS[langKey].og}" />
-${(isHub ? LANG_ORDER.filter((k) => k !== langKey) : [isZh ? 'en' : 'zh']).map((k) => `  <meta property="og:locale:alternate" content="${LANGS[k].og}" />`).join('\n')}
+${(isSixLocale ? LANG_ORDER.filter((k) => k !== langKey) : [isZh ? 'en' : 'zh']).map((k) => `  <meta property="og:locale:alternate" content="${LANGS[k].og}" />`).join('\n')}
   <meta property="og:image" content="${ogImage}" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -331,7 +345,7 @@ ${(isHub ? LANG_ORDER.filter((k) => k !== langKey) : [isZh ? 'en' : 'zh']).map((
   <meta name="twitter:image" content="${ogImage}" />
   <meta name="twitter:image:alt" content="${esc(ogAlt)}" />
   <link rel="canonical" href="${canonicalUrl}" />
-  ${isHub ? LANG_ORDER.map((k) => `<link rel="alternate" hreflang="${LANGS[k].code}" href="${esc(GUIDES_HUB_PAIR[k])}" />`).join('\n  ') : `<link rel="alternate" hreflang="en" href="${enUrl}" />
+  ${sixPair ? LANG_ORDER.map((k) => `<link rel="alternate" hreflang="${LANGS[k].code}" href="${esc(sixPair[k])}" />`).join('\n  ') : `<link rel="alternate" hreflang="en" href="${enUrl}" />
   <link rel="alternate" hreflang="zh-CN" href="${zhUrl}" />`}
   <link rel="alternate" hreflang="x-default" href="${enUrl}" />
   <link rel="icon" href="/favicon.ico" sizes="32x32" />
@@ -399,18 +413,20 @@ function buildSitemap() {
   ];
 
   for (const p of PAIRS) {
-    if (p.key === 'guides-hub') {
+    if (p.key === 'guides-hub' || p.key === 'compare') {
+      const sixPair = p.key === 'guides-hub' ? GUIDES_HUB_PAIR : COMPARE_PAIR;
+      const suffix = p.key === 'guides-hub' ? '/guides/' : '/compare/mermaid-structurizr-eraser/';
       for (const langKey of LANG_ORDER) {
         const prefix = LANGS[langKey].prefix || '';
         entries.push({
-          loc: `${ORIGIN}${prefix}/guides/`,
+          loc: `${ORIGIN}${prefix}${suffix}`,
           priority: p.priority,
           changefreq: 'weekly',
           lastmod: p.lastmod || LASTMOD,
-          sixPair: GUIDES_HUB_PAIR,
+          sixPair,
           images: [{
             loc: langKey === 'zh' ? `${ORIGIN}/share.png` : `${ORIGIN}/share-en.png`,
-            title: 'ArchRay Guides'
+            title: p.key === 'guides-hub' ? 'ArchRay Guides' : 'ArchRay vs Mermaid, Structurizr & Eraser'
           }]
         });
       }
@@ -834,6 +850,12 @@ for (const hub of EXTRA_HUBS) {
   }), 'utf8');
 }
 
+for (const cmp of EXTRA_COMPARE_PAGES) {
+  const outPath = path.join(SITE, cmp.rel.replace(/^\//, ''), 'index.html');
+  mkdirSync(path.dirname(outPath), { recursive: true });
+  writeFileSync(outPath, renderHtml(cmp), 'utf8');
+}
+
 const sitemapPath = path.join(SITE, 'sitemap.xml');
 writeFileSync(sitemapPath, buildSitemap(), 'utf8');
 
@@ -847,4 +869,4 @@ writeFileSync(path.join(SITE, 'llms.txt'), buildLlmsTxt(), 'utf8');
 writeFileSync(path.join(SITE, 'llms-full.txt'), buildLlmsFullTxt(), 'utf8');
 writeFileSync(path.join(SITE, 'llms-zh.txt'), buildLlmsZhTxt(), 'utf8');
 
-console.log(`gen-guides: generated ${PAGES.length + EXTRA_HUBS.length} pages, sitemap.xml (${3 + PAIRS.length * 2 + EXTRA_HUBS.length} URLs), Atom feeds (EN/ZH), and llms*.txt.`);
+console.log(`gen-guides: generated ${PAGES.length + EXTRA_HUBS.length + EXTRA_COMPARE_PAGES.length} pages, sitemap.xml (${3 + PAIRS.length * 2 + EXTRA_HUBS.length + EXTRA_COMPARE_PAGES.length} URLs), Atom feeds (EN/ZH), and llms*.txt.`);

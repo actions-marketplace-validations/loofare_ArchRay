@@ -4,7 +4,7 @@
  * version invalidates every generated surface.
  */
 export const ORIGIN = 'https://archray.dev';
-export const ASSET_VER = '078';
+export const ASSET_VER = '079';
 
 export const STRIPE_PORTAL = 'https://billing.stripe.com/p/login/14A4gAg8e1qR3Ur43Ib7y00';
 
@@ -146,7 +146,7 @@ export function navHref(value, key) {
   const meta = langMeta(value);
   if (key === 'home') return `${meta.prefix || ''}/`;
   if (key === 'guides') return `${meta.prefix || ''}/guides/`;
-  if (key === 'compare') return meta.key === 'zh' ? '/zh/compare/mermaid-structurizr-eraser/' : '/compare/mermaid-structurizr-eraser/';
+  if (key === 'compare') return `${meta.prefix || ''}/compare/mermaid-structurizr-eraser/`;
   if (key === 'changelog') return meta.key === 'zh' ? '/zh/changelog/' : '/changelog/';
   if (key === 'advisories') return `${meta.prefix || ''}/advisories/`;
   if (key === 'pro') return `${meta.prefix || ''}/pro/`;

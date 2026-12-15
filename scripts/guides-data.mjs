@@ -331,58 +331,59 @@ export const PAGES = [
     datePublished: FIRST_PUBLISHED,
     dateModified: LASTMOD,
     title: 'ArchRay vs Mermaid, Structurizr & Eraser (Comparison)',
-    description: 'ArchRay vs Mermaid, Structurizr C4 DSL, Eraser and Excalidraw compared on source truth, layout determinism, 3D views, and fully offline privacy.',
+    description: 'Compare ArchRay, Mermaid, Structurizr, Eraser and Excalidraw on source truth, 196ms ELK layout, 66% CVE triage, and Open-Core pricing.',
     h1: 'ArchRay vs Mermaid, Structurizr & Eraser',
-    lead: 'Architectural diagrams only stay useful when they reflect real source code, survive scale beyond 15 nodes, and share without leaking private repository metadata.',
-    tldr: 'Choose ArchRay when you want your AI coding agent (Claude Code, Cursor, Codex, Pi, or Antigravity) to verify real source code and produce an offline, single-file 3D/2D architecture map with `file:line` citations and ELK port routing. Choose Mermaid for quick README snippets, Structurizr for manually governed formal C4 models, and Excalidraw for freehand whiteboarding.',
+    lead: 'Each diagramming tool fits a different stage of engineering work: lightweight PR sketches, manual C4 governance, freehand whiteboarding, or source-verified codebase mapping.',
+    tldr: 'Choose by concrete scenario: Need quick inline PR sequence sketches -> Choose Mermaid. Need formal hand-governed C4 models -> Choose Structurizr. Need cloud AI whiteboarding -> Choose Eraser. Need freehand greenfield sketching -> Choose Excalidraw. Need your AI coding agent to verify real source code (7,712 tracked files -> 33 modules, 75 edges, 7 layers in 196ms ELK local layout), filter 66% of dependency noise (5,025 dependencies -> 710 raw OSV matches -> 9 reachable P0), and deliver an offline single-file HTML map at $0 MIT forever free (Pro $49 1-Year Pass / $9/mo) -> Choose ArchRay.',
     crumbs: [{ label: 'Home', href: '/' }, { label: 'Guides', href: '/guides/' }, { label: 'ArchRay vs Mermaid, Structurizr & Eraser' }],
     blocks: [
       {
         id: 'matrix',
         heading: 'Side-by-Side Architecture Tool Matrix',
         paragraphs: [
-          'Different diagramming tools optimize for different parts of the software lifecycle. Generic AI diagram prompts optimize for speed on 4–6 box sketches, whereas ArchRay separates semantic source verification (done by your coding agent) from deterministic geometric layout (done offline by ELK and the ArchRay viewer engine).'
+          'Generic AI diagram prompts ask one model to guess module names and pixel coordinates at once. ArchRay separates semantic source verification (done inside your coding agent) from deterministic geometric layout (done locally by ELK at 196ms on 7,712-file monorepos).'
         ],
         figure: FIG_3D_EN,
         table: {
-          caption: 'Feature comparison across ArchRay v0.6.0, Mermaid, Structurizr DSL, Eraser / DiagramGPT, and Excalidraw / Draw.io.',
+          caption: `Comparison across ArchRay v${VERSION}, Mermaid, Structurizr DSL, Eraser / DiagramGPT, and Excalidraw / Draw.io.`,
           headers: ['Capability', `ArchRay (v${VERSION})`, 'Mermaid', 'Structurizr DSL', 'Eraser / DiagramGPT', 'Excalidraw / Draw.io'],
           rows: [
-            ['Source Evidence', { text: 'Verified paths & file:line citations in graph.json', strong: true }, 'Manual / unverified text', 'Manual DSL declarations', 'Optional prompt upload / opaque', 'Manual shapes'],
+            ['Source Evidence', { text: 'Verified sourcePaths & file:line citations in graph.json', strong: true }, 'Manual / unverified text', 'Manual DSL declarations', 'Optional prompt upload / opaque', 'Manual shapes'],
+            ['Verified Monorepo Scale', { text: 'calcom/cal.com: 7,712 tracked files -> 33 modules / 75 edges / 7 layers in 196ms ELK', strong: true }, 'Tangles past ~15 nodes', 'Manual or auto-layout per view', 'Cloud layout engine', 'Manual drag & align'],
             ['AI Coding Integration', { text: 'Native Skill + /archray for 5 AI hosts', strong: true }, 'Generic text generation', 'External DSL scripting', 'Web chat UI / IDE plugin', 'Manual or ad-hoc AI plugins'],
-            ['Deterministic Layout', { text: 'ELK port routing + 4-quadrant 3D atrium + 2D Bento', strong: true }, 'Basic DAG / Sugiyama (tangles at >15 nodes)', 'Auto-layout + manual coordinates', 'Cloud layout engine', 'Manual drag & align'],
             ['Layer Slicing & Filtering', { text: 'L0–L9 single layers + comma combos w/ 1-hop context', strong: true }, 'Separate files required', 'Explicit view scopes in DSL', 'Single flat canvas per diagram', 'Separate pages / layers'],
+            ['Dependency Risk Triage', { text: '66% noise filtered: 5,025 deps -> 710 raw OSV -> 9 reachable P0', strong: true }, 'None', 'None', 'None', 'None'],
             ['Tech Logos & Silhouettes', { text: `${BRAND_ICON_COUNT} embedded vector logos + semantic 3D shapes`, strong: true }, 'Generic rectangles', 'Custom themes required', 'Built-in cloud icon library', 'Manual icon packs'],
-            ['Health & Replaceability', { text: 'Hotspots, measured vs ≈ estimates, migration prompts', strong: true }, 'None', 'None', 'None', 'None'],
-            ['Offline Privacy', { text: '100% local single-file HTML (file://)', strong: true }, 'Local via Markdown preview / CLI', 'Requires local Docker/Lite server or Cloud', 'Requires SaaS server', 'Local file or web storage'],
-            ['License & Cost', { text: 'MIT Open Source · Free', strong: true }, 'MIT Open Source', 'Apache 2.0 DSL / paid Cloud tiers', 'Freemium SaaS subscription', 'Open source / freemium']
+            ['Offline Privacy', { text: 'Zero source upload · offline single-file HTML (file://)', strong: true }, 'Local via Markdown preview / CLI', 'Requires local Docker/Lite server or Cloud', 'Requires SaaS server', 'Local file or web storage'],
+            ['Open-Core Pricing', { text: '$0 MIT local forever free · Pro $49 1-Year Pass / $9/mo', strong: true }, 'MIT Open Source', 'Apache 2.0 DSL / paid Cloud tiers', 'Freemium SaaS subscription', 'Open source / freemium']
           ]
         }
       },
       {
-        id: 'why-raw-mermaid-breaks',
-        heading: 'Why Raw LLM Diagrams Collapse Past 15 Nodes',
+        id: 'scenario-routing',
+        heading: 'Choose by Concrete Engineering Scenario',
         paragraphs: [
-          'When an LLM writes Mermaid or raw SVG directly for a real multi-service codebase, three structural failures emerge quickly:',
-          'First, LLMs guess missing edges from directory names rather than inspecting imports or route definitions, creating plausible boxes with zero file citations. Second, client UIs, API gateways, async workers, and SQL stores share the same flat plane, producing crossed orthogonal spaghetti lines. Third, regenerating the diagram shuffles node positions completely, breaking visual memory in code reviews.'
+          'Picking a diagramming tool comes down to what inputs you already have and where the diagram must live:'
         ],
         bullets: [
-          'Semantic separation: In ArchRay, the coding agent only outputs schema-validated JSON (`.archray/graph.json`) containing repository-relative `sourcePaths`.',
-          'Deterministic layout: ELK computes layered coordinates, port anchors, and auto-collapses dense child packages (`+N`) without overlaps.',
-          'Auditable provenance: Numeric metrics explicitly carry `origin: "measured"` vs estimated (`≈`) markers so teams never mistake AI heuristics for live profiler telemetry.'
+          'Need quick inline 5-step sequence diagrams inside PR descriptions or Markdown READMEs -> Choose Mermaid.',
+          'Need enterprise-wide manually governed C4 System Context & Container models -> Choose Structurizr.',
+          'Need hosted cloud diagramming with interactive team whiteboarding -> Choose Eraser.',
+          'Need freehand brainstorming boxes when zero source code exists yet -> Choose Excalidraw.',
+          'Need source-verified 3D/2D maps from real repos (7,712 tracked files -> 33 modules / 75 edges / 7 layers, 196ms deterministic ELK local layout), offline single-file HTML with zero source upload, plus 66% dependency noise filtering (5,025 dependencies -> 710 raw OSV matches -> 9 reachable P0) and Open-Core pricing ($0 MIT local forever free, Pro $49 1-Year Pass / $9/mo) -> Choose ArchRay.'
         ]
       },
       {
-        id: 'when-not-archray',
-        heading: 'Honest Trade-Offs: When NOT to Use ArchRay',
+        id: 'why-raw-mermaid-breaks',
+        heading: 'Why Semantic Separation Matters Past 15 Nodes',
         paragraphs: [
-          'ArchRay is built specifically for source-backed codebase topology and offline team handoffs—not every diagramming job.'
+          'When an LLM writes diagram syntax or raw SVG directly for a multi-service repository, edges are often guessed from folder names, client/queue/database layers collide on one plane, and every regeneration scrambles layout coordinates.',
+          'ArchRay keeps `.archray/graph.json` strictly semantic and schema-validated via TypeBox while ELK computes non-overlapping coordinates locally in milliseconds.'
         ],
         bullets: [
-          'Use Mermaid directly when you want a compact 5-step sequence diagram embedded inside a GitHub Pull Request description or Markdown README.',
-          'Use Structurizr when your organization enforces strict C4 Model DSL governance across enterprise workspaces with manually curated System Context diagrams.',
-          'Use Excalidraw or Draw.io when brainstorming unbuilt greenfield ideas where source code does not yet exist.',
-          'Note ArchRay boundaries: ArchRay does not attach a live runtime APM agent, capture production request traces, or run standalone AST parsing without your AI coding session.'
+          'Auditable provenance: metrics carry explicit `origin: "measured"` vs estimated (`≈`) markers instead of unverified guesses.',
+          'Auto-collapsed hierarchy: dense subpackages collapse into `+N` badges at overview zoom while preserving parent/child drill-down.',
+          'Zero upload guarantee: HTML outputs run locally over `file://` without calling external SaaS APIs.'
         ]
       },
       {
@@ -415,8 +416,8 @@ export const PAGES = [
         a: 'Never. Analysis occurs exclusively inside the AI coding session you already authorize. CLI `build` runs offline and produces a self-contained HTML file that works over `file://`.'
       },
       {
-        q: 'Can I keep graph.json under version control like code?',
-        a: 'Yes. Many teams commit `.archray/graph.json` (and `view.json`) so architecture changes remain diffable in Git alongside application code, while regenerating `.archray/index.html` locally.'
+        q: 'How is ArchRay priced compared to hosted diagram tools?',
+        a: 'The local CLI, 3D/2D viewer, health scoring, and local Stdio MCP are $0 MIT open source and forever free for commercial internal use. Optional cloud Security Guard Pro monitoring and AI repair packs are $49 1-Year Pass (no auto-renewal) or $9/mo.'
       }
     ],
     related: ['compare-plantuml-d2', 'codebase-diagram', 'claude', 'audit']
@@ -432,58 +433,59 @@ export const PAGES = [
     datePublished: FIRST_PUBLISHED,
     dateModified: LASTMOD,
     title: 'ArchRay 对比 Mermaid、Structurizr 与 Eraser：源码架构图选型',
-    description: '深度对比 ArchRay、Mermaid、Structurizr C4 DSL、Eraser DiagramGPT 与 Excalidraw：源码证据链、ELK 确定性排版、3D/2D 视图、大型仓库表现与离线零上传安全边界。',
+    description: '对比 ArchRay、Mermaid、Structurizr、Eraser 与 Excalidraw：7,712 文件 196ms ELK 本地排版、66% 依赖误报过滤、零源码上传与 $0 MIT / Pro $49 方案。',
     h1: 'ArchRay 对比 Mermaid、Structurizr 与 Eraser',
-    lead: '架构图真正的价值在于“忠实映射真实代码、节点多了不乱线、且能在不泄密的前提下离线交付团队”。不同工具各擅胜场，以下是客观选型指南。',
-    tldr: '当你需要 AI 编程助手（Claude Code、Cursor、Codex、Pi 或 Antigravity）直接通读真实仓库，输出带文件行号证据、支持 L0–L9 按层切片且可离线双击打开的 3D/2D 单文件架构图时，选择 ArchRay。文档内嵌微型流程图可选 Mermaid，强规范手工 C4 建模可选 Structurizr，前期自由草图头脑风暴可选 Excalidraw。',
+    lead: '不同绘图工具适合不同研发环节：轻量文档流程图、纯手工 C4 模型治理、自由涂鸦草图，还是带真实源码证据的离线架构透视。下面给出清晰客观的分流建议。',
+    tldr: '按明确工程场景分流：需要在 PR 描述或 README 插入 5 步小流程图 -> 直接选 Mermaid；需要企业级纯手工 C4 架构治理模型 -> 直接选 Structurizr；需要云端 AI 白板协作 -> 直接选 Eraser；需要零源码前期自由涂鸦 -> 直接选 Excalidraw；需要 AI 编程助手直读真实源码（实测 calcom/cal.com 7,712 个跟踪文件 -> 33 模块 / 75 边 / 7 层，196ms 确定性 ELK 本地布局）、零源码上传离线单文件 HTML、并按架构暴露面过滤 66% 依赖误报（5,025 依赖 -> 710 原始 OSV 命中 -> 9 条公网可达 P0）与 Open-Core 定价（$0 MIT 本地永久免费，Pro $49 一年通行证 / $9 月付）-> 直接选 ArchRay。',
     crumbs: [{ label: '首页', href: '/zh/' }, { label: '指南', href: '/zh/guides/' }, { label: 'Mermaid / Structurizr 对比' }],
     blocks: [
       {
         id: 'matrix',
         heading: '核心能力对比矩阵',
         paragraphs: [
-          '传统 AI 制图把“理解代码语义”和“画框算坐标”混在一起，导致复杂项目一画就乱。ArchRay 将工作严格拆为两段：AI 只输出经过源码核验的 `.archray/graph.json`，坐标计算、端口走线与 3D/2D 投影全部交给离线确定性引擎完成。'
+          '传统 AI 制图把“理解代码语义”和“画框算坐标”混在一起，导致复杂项目一画就乱。ArchRay 将工作严格拆为两段：AI 只输出经过源码核验的 `.archray/graph.json`，坐标计算、端口走线与 3D/2D 投影全部交给离线确定性引擎完成（7,712 文件仅需 196ms）。'
         ],
         figure: FIG_3D_ZH,
         table: {
-          caption: 'ArchRay v0.6.0 与 Mermaid、Structurizr DSL、Eraser / DiagramGPT 及 Excalidraw / Draw.io 的核心能力对比。',
+          caption: `ArchRay v${VERSION} 与 Mermaid、Structurizr DSL、Eraser / DiagramGPT 及 Excalidraw / Draw.io 的客观对比。`,
           headers: ['对比维度', `ArchRay (v${VERSION})`, 'Mermaid', 'Structurizr DSL', 'Eraser / DiagramGPT', 'Excalidraw / Draw.io'],
           rows: [
             ['源码证据链', { text: '强制记录 sourcePaths 与文件行号依据', strong: true }, '手写文本，无代码绑定', '手工维护 DSL 模型', '部分依赖提示词或云端解析', '纯手工连线'],
+            ['大仓库实测规模', { text: 'calcom/cal.com 7,712 文件 -> 33 模块 / 75 边 / 7 层 · 196ms ELK', strong: true }, '超过 15 个节点易交叉缠绕', '按视图自动排版或手调', '云端布局引擎', '人工拖拽对齐'],
             ['AI 编程助手集成', { text: '原生适配 5 大宿主（/archray 与 $archray）', strong: true }, '大模型通用输出文本', '需人工编写 DSL', '独立网页或 IDE 插件', '手绘或零散插件'],
-            ['大仓库排版稳定性', { text: 'ELK 确定性路由 + 三维四象限 + 2D Bento', strong: true }, '超过 15 个节点易交叉缠绕', '自动排版或手调坐标', '云端布局引擎', '人工拖拽对齐'],
             ['按层切片查看', { text: '支持 L0–L9 单层或逗号组合 + 一跳上下游', strong: true }, '需拆分多个代码块', '需提前定义 View 作用域', '单一平面视图', '需切换画布或手动隐藏'],
+            ['依赖漏洞降噪', { text: '过滤 66% 误报：5,025 依赖 -> 710 OSV -> 9 公网可达 P0', strong: true }, '无', '无', '无', '无'],
             ['技术栈与体块识别', { text: `内嵌 ${BRAND_ICON_COUNT} 枚矢量徽标与语义 3D 体块`, strong: true }, '同质普通矩形', '需自配样式主题', '云端图标库', '手动粘贴图标'],
-            ['健康度与平替评估', { text: '内置热点诊断、实测/≈ 区分与迁移 Prompt', strong: true }, '无', '无', '无', '无'],
-            ['离线隐私与交付', { text: '零上传 · 单文件 HTML (file:// 直接打开)', strong: true }, '依赖 Markdown 渲染器或 CLI', '依赖本地容器或云服务', '强制走 SaaS 云服务', '本地文件或云盘'],
-            ['开源协议与费用', { text: 'MIT 开源完全免费', strong: true }, 'MIT 开源', 'DSL 开源 / 云端收费', 'SaaS 订阅制', '开源 / 商业版']
+            ['离线隐私与交付', { text: '零源码上传 · 单文件 HTML (file:// 直接打开)', strong: true }, '依赖 Markdown 渲染器或 CLI', '依赖本地容器或云服务', '强制走 SaaS 云服务', '本地文件或云盘'],
+            ['Open-Core 定价', { text: '$0 MIT 本地永久免费 · Pro $49 一年通行证 / $9 月付', strong: true }, 'MIT 开源', 'DSL 开源 / 云端收费', 'SaaS 订阅制', '开源 / 商业版']
           ]
         }
       },
       {
-        id: 'why-mermaid-fails',
-        heading: '为什么大模型直接画 Mermaid / SVG 容易失真？',
+        id: 'scenario-routing',
+        heading: '按明确工程场景分流选型',
         paragraphs: [
-          '在小型 Demo 上让大模型画一张 Mermaid 看似顺手，但在真实工程仓库里通常会遇到三个顽疾：',
-          '第一是“凭目录名脑补”：模型没核对真实 import/调用代码就编造模块依赖；第二是“平面穿线蜘蛛网”：前端、网关、消息队列与数据库挤在同一平面互相遮挡；第三是“无法局部增量审视”：前后端联调时只想看端到端核心链路，每次却要让 AI 重写整段图代码。'
+          '没有哪款工具适合所有阶段，按真实工程输入与交付场景选择最稳妥：'
         ],
         bullets: [
-          '事实与几何解耦：AI 写语义 JSON，ELK 与三维投影算几何坐标，彻底杜绝坐标重叠与标签裁切。',
-          '一次扫描、按需切片：生成一次 `.archray/graph.json` 后，可瞬间切换 `/archray:frontend`、`backend,data` 等多层组合。',
-          '诚实证据口径：TypeBox 严格校验必填字段，将未知依赖隔离到显式清单，并将静态估算指标标注为 `≈`。'
+          '需要在 PR 描述或 README 插入 5 步轻量流程图 -> 直接选 Mermaid。',
+          '需要企业级纯手工 C4 模型治理与团队协同视图 -> 直接选 Structurizr。',
+          '需要云端多人实时白板与 AI 协同草图 -> 直接选 Eraser。',
+          '需要零源码前期头脑风暴与自由手绘草图 -> 直接选 Excalidraw。',
+          '需要基于真实仓库源码出图（calcom/cal.com 7,712 个跟踪文件 -> 33 模块 / 75 边 / 7 层，196ms 确定性 ELK 本地布局）、零源码上传离线单文件 HTML、并过滤 66% 依赖误报（5,025 依赖 -> 710 原始 OSV 命中 -> 9 条公网可达 P0）与 Open-Core 透明定价（$0 MIT 本地永久免费，Pro $49 一年通行证 / $9 月付）-> 直接选 ArchRay。'
         ]
       },
       {
-        id: 'non-goals',
-        heading: '坦诚适用边界：哪些场景不建议用 ArchRay？',
+        id: 'why-mermaid-fails',
+        heading: '为什么事实与几何解耦能避免大图失真？',
         paragraphs: [
-          'ArchRay 聚焦“基于真实代码库的拓扑透视与离线团队分享”，以下场景使用对应工具会更合适：'
+          '让大模型直接生成图表代码或 SVG 时，模型常凭目录名臆测依赖，且前端、网关、队列与数据库挤在同一平面极易穿线；每次重绘节点坐标都会随机漂移。',
+          'ArchRay 通过 TypeBox 严格校验 `.archray/graph.json`，并在本地运行 ELK 布局引擎计算确定性端口坐标与 `+N` 子包折叠。'
         ],
         bullets: [
-          'GitHub PR 或技术博客里的轻量时序图（5–8 个步骤）：继续使用 Mermaid 代码块最轻量。',
-          '架构委员会强制审计的纯手工 C4 架构治理模型：继续使用 Structurizr DSL 编写标准视图。',
-          '尚未编写任何源码的新项目脑暴草图：使用 Excalidraw 或纸笔自由涂鸦更快捷。',
-          '生产环境全链路追踪与真实 QPS 监控：ArchRay 不是 APM 探针或运行时监控系统，不采集线上流量。'
+          '诚实证据口径：区分 `origin: "measured"` 实测指标与 `≈` 静态估算值。',
+          '一次扫描、按层切片：随时切换 `/archray:frontend`、`backend,data` 等分层组合，无需重复消耗大模型 Token。',
+          '绝对本地离线：生成单文件 `.archray/index.html` 可直接在内网或 `file://` 打开。'
         ]
       },
       {
@@ -512,8 +514,8 @@ export const PAGES = [
         a: '两种投影渲染同一份验证通过的 `graph.json` 语义节点和连线，仅改变布局与投影算法。三维视图把异步翼（-X）、外部 SaaS 轨（+X）和底层存储圆柱拉开空间层次；2D Bento 则适合印刷与平面嵌套审查。'
       },
       {
-        q: '使用 ArchRay 会把企业私有源码发到外部官网吗？',
-        a: '绝对不会。archray.dev 本身完全是静态站点。代码阅读仅发生于你本地已授权的 AI 编程助手会话中，CLI 离线构建，只有主动运行 `update` 时才会从 GitHub Releases 只读校验版本。'
+        q: 'ArchRay 的免费边界与付费方案是怎么划分的？',
+        a: '本地 CLI、3D/2D 离线视图、健康度评分与本地 Stdio MCP 采用 MIT 协议，个人与公司内部 $0 永久免费商用；云端持续巡检、避坑处方与 AI 修复包属 Pro 商业服务（$49 一年通行证不自动续费，或 $9 月付）。'
       }
     ],
     related: ['compare-plantuml-d2', 'codebase-diagram', 'claude', 'audit']
@@ -529,45 +531,46 @@ export const PAGES = [
     datePublished: LASTMOD,
     dateModified: LASTMOD,
     title: 'ArchRay vs PlantUML, D2 & IcePanel (Comparison)',
-    description: 'Compare ArchRay against PlantUML, C4-PlantUML, D2, and IcePanel on source-code extraction, ELK layout stability, offline HTML delivery, and cost.',
+    description: 'Compare ArchRay, PlantUML, D2 and IcePanel on source extraction, 196ms ELK layout, 66% CVE triage, offline HTML delivery and Open-Core pricing.',
     h1: 'ArchRay vs PlantUML, D2 & IcePanel',
-    lead: 'Text-based DSLs like PlantUML and D2 give crisp syntax, while SaaS platforms like IcePanel offer hosted C4 collaboration. Here is how they compare to source-backed ArchRay maps.',
-    tldr: 'Choose PlantUML or D2 when you hand-write static specification diagrams inside docs pipelines. Choose IcePanel when your enterprise team wants a hosted multi-user C4 modeling SaaS. Choose ArchRay when you want your AI coding agent to extract verified `sourcePaths` directly from an existing repo and compile an offline 3D/2D HTML map with health and replaceability insights.',
+    lead: 'PlantUML and D2 give crisp hand-written syntax, while IcePanel hosts collaborative C4 models. Here is how each fits alongside source-backed ArchRay maps.',
+    tldr: 'Choose by concrete scenario: Need CI UML or .puml specification docs -> Choose PlantUML. Need clean hand-written declarative system diagrams -> Choose D2. Need a hosted multi-team C4 modeling registry -> Choose IcePanel. Need source-backed 3D/2D maps from real code (7,712 tracked files -> 33 modules / 75 edges / 7 layers in 196ms ELK local layout), zero source upload offline HTML, 66% CVE noise filtering (5,025 deps -> 710 OSV -> 9 reachable P0), and $0 MIT local forever free (Pro $49 1-Year Pass / $9/mo) -> Choose ArchRay.',
     crumbs: [{ label: 'Home', href: '/' }, { label: 'Guides', href: '/guides/' }, { label: 'ArchRay vs PlantUML, D2 & IcePanel' }],
     blocks: [
       {
         id: 'matrix',
         heading: 'Feature Matrix: ArchRay vs PlantUML vs D2 vs IcePanel',
         paragraphs: [
-          'PlantUML, D2, and IcePanel each solve diagram authoring from a different angle. ArchRay bridges coding-agent source inspection with deterministic offline visualization so diagrams never drift silently from repository files.'
+          'PlantUML, D2, and IcePanel solve hand-authored documentation and collaborative C4 modeling from distinct angles. ArchRay focuses on source-code extraction and deterministic offline maps so views reflect real repository files.'
         ],
         figure: FIG_2D_EN,
         table: {
-          caption: 'Comparison across ArchRay v0.6.0, PlantUML / C4-PlantUML, D2, and IcePanel.',
+          caption: `Comparison across ArchRay v${VERSION}, PlantUML / C4-PlantUML, D2, and IcePanel.`,
           headers: ['Dimension', `ArchRay (v${VERSION})`, 'PlantUML / C4-PlantUML', 'D2 (Terrastruct)', 'IcePanel'],
           rows: [
             ['Primary Input', { text: 'AI agent reads real source into Graph v2 JSON', strong: true }, 'Hand-authored .puml text DSL', 'Hand-authored .d2 text DSL', 'Hosted visual C4 editor'],
-            ['Layout Engine', { text: 'Deterministic ELK + 3D Spatial Atrium + 2D Bento', strong: true }, 'Graphviz (dot) / Smetana', 'Dagre / ELK / TALA', 'Manual canvas + auto-assist'],
+            ['Verified Monorepo Scale', { text: 'calcom/cal.com: 7,712 tracked files -> 33 modules / 75 edges / 7 layers in 196ms ELK', strong: true }, 'Graphviz dot/Smetana per file', 'Dagre / ELK / TALA per script', 'Manual canvas + auto-assist'],
             ['Source File Citations', { text: 'Built-in sourcePaths & file:line evidence', strong: true }, 'Optional manual URL links', 'Optional manual links', 'Manual repo links / sync integrations'],
             ['Interactive Layer Slicing', { text: 'L0–L9 single & comma combos + 1-hop dimming', strong: true }, 'Separate .puml files', 'Separate layers/scenarios in DSL', 'Interactive C4 zoom levels'],
-            ['Health & Migration Lenses', { text: 'Hotspots, measured vs ≈ estimates, AI prompts', strong: true }, 'None', 'None', 'Draft/status tags only'],
+            ['Dependency Risk Triage', { text: '66% noise filtered: 5,025 deps -> 710 OSV -> 9 reachable P0', strong: true }, 'None', 'None', 'None'],
             ['Runtime Dependencies', { text: 'Node.js 20+ CLI -> offline single-file HTML', strong: true }, 'Java + Graphviz (or server)', 'Go CLI binary / SVG export', 'Cloud SaaS web app'],
-            ['Data Residency', { text: '100% local files (.archray/)', strong: true }, 'Local or public PlantUML server', 'Local CLI or Terrastruct Cloud', 'Hosted SaaS (enterprise tiers)'],
-            ['License & Pricing', { text: 'MIT Open Source · Free', strong: true }, 'GPL / EPL / MIT variants', 'MPL-2.0 (TALA paid)', 'Freemium / Paid per editor']
+            ['Data Residency', { text: 'Zero source upload · 100% local files (.archray/)', strong: true }, 'Local or public PlantUML server', 'Local CLI or Terrastruct Cloud', 'Hosted SaaS (enterprise tiers)'],
+            ['Open-Core Pricing', { text: '$0 MIT local forever free · Pro $49 1-Year Pass / $9/mo', strong: true }, 'GPL / EPL / MIT variants', 'MPL-2.0 (TALA paid)', 'Freemium / Paid per editor']
           ]
         }
       },
       {
         id: 'differences',
-        heading: 'Where Each Tool Wins in Practice',
+        heading: 'Choose by Concrete Engineering Scenario',
         paragraphs: [
-          'Understanding the workflow boundary avoids forcing a diagramming tool into the wrong job:'
+          'Matching the tool to your actual input avoids forcing a specification DSL or SaaS editor into the wrong job:'
         ],
         bullets: [
-          'PlantUML / C4-PlantUML excels when you already maintain UML sequence, class, or component specs in CI pipelines backed by Java/Graphviz.',
-          'D2 excels for clean developer-authored system sketches with readable declarative syntax and SVG/PNG CLI exports.',
-          'IcePanel excels when product architects maintain a shared multi-team C4 registry in the browser over months or years.',
-          'ArchRay excels when engineers open an unfamiliar or fast-moving repository inside Claude Code, Cursor, Codex, Pi, or Antigravity and want an interactive, evidence-backed 3D/2D HTML map in minutes without uploading proprietary metadata.'
+          'Need formal UML sequence, class, or component specs inside Java/CI doc pipelines -> Choose PlantUML.',
+          'Need readable hand-authored declarative system sketches with SVG/PNG CLI output -> Choose D2.',
+          'Need a hosted multi-team C4 architecture registry maintained over months -> Choose IcePanel.',
+          'Need fast hand-drawn early whiteboarding before code exists -> Choose Excalidraw (or Mermaid for tiny PR markdown blocks).',
+          'Need real-code 3D/2D architecture maps (calcom/cal.com 7,712 tracked files -> 33 modules / 75 edges / 7 layers, 196ms ELK local layout), offline single-file HTML with zero source upload, 66% CVE noise filtering (5,025 dependencies -> 710 raw OSV matches -> 9 reachable P0), and Open-Core pricing ($0 MIT local forever free, Pro $49 1-Year Pass / $9/mo) -> Choose ArchRay.'
         ]
       },
       {
@@ -609,10 +612,10 @@ export const PAGES = [
     datePublished: LASTMOD,
     dateModified: LASTMOD,
     title: 'ArchRay 对比 PlantUML、D2 与 IcePanel：选型指南',
-    description: '客观对比 ArchRay、PlantUML / C4-PlantUML、D2 与 IcePanel：源码自动取证、排版稳定性、离线运行依赖、架构健康诊断与团队成本。',
+    description: '对比 ArchRay、PlantUML、D2 与 IcePanel：7,712 文件 196ms ELK 布局、66% 漏洞降噪、零源码上传与 $0 MIT / Pro $49 方案。',
     h1: 'ArchRay 对比 PlantUML、D2 与 IcePanel',
-    lead: 'PlantUML 与 D2 是优秀的手写绘图语言，IcePanel 主打云端协作 C4 建模；当你的核心诉求是“从现有代码库自动取证并离线交互透视”时，ArchRay 走的是完全不同的路线。',
-    tldr: '如果你习惯手写文本生成静态 UML/技术文档图，选 PlantUML 或 D2；如果企业需要多人在线协同维护长期 C4 模型资产，选 IcePanel；如果你想让 AI 编程助手直读现有项目源码并生成带 `sourcePaths` 证据、支持 L0–L9 切片与健康诊断的离线单文件 3D/2D HTML，选 ArchRay。',
+    lead: 'PlantUML 与 D2 是清晰的手写绘图语言，IcePanel 主打云端协作 C4 建模；当你需要从现有源码自动取证并离线交互透视时，ArchRay 聚焦完全不同的工程痛点。',
+    tldr: '按明确工程场景分流：需要文档流水线维护 .puml 与 UML 时序图 -> 直接选 PlantUML；需要手写简洁声明式系统架构草图 -> 直接选 D2；需要多人云端协作维护长期 C4 模型库 -> 直接选 IcePanel；需要基于真实源码出图（calcom/cal.com 7,712 个跟踪文件 -> 33 模块 / 75 边 / 7 层，196ms 确定性 ELK 本地布局）、零源码上传离线单文件 HTML、并过滤 66% 依赖误报（5,025 依赖 -> 710 原始 OSV 命中 -> 9 条公网可达 P0）与 Open-Core 定价（$0 MIT 本地永久免费，Pro $49 一年通行证 / $9 月付）-> 直接选 ArchRay。',
     crumbs: [{ label: '首页', href: '/zh/' }, { label: '指南', href: '/zh/guides/' }, { label: 'PlantUML / D2 / IcePanel 对比' }],
     blocks: [
       {
@@ -623,31 +626,32 @@ export const PAGES = [
         ],
         figure: FIG_2D_ZH,
         table: {
-          caption: 'ArchRay v0.6.0 与 PlantUML / C4-PlantUML、D2、IcePanel 的综合能力对比。',
+          caption: `ArchRay v${VERSION} 与 PlantUML / C4-PlantUML、D2、IcePanel 的能力对照。`,
           headers: ['能力维度', `ArchRay (v${VERSION})`, 'PlantUML / C4-PlantUML', 'D2 (Terrastruct)', 'IcePanel'],
           rows: [
             ['数据来源', { text: 'AI 直读真实源码生成 Graph v2 JSON', strong: true }, '手工编写 .puml 文本 DSL', '手工编写 .d2 文本 DSL', '网页端拖拽 C4 建模'],
-            ['排版引擎', { text: '确定性 ELK + 3D 四象限 + 2D Bento', strong: true }, 'Graphviz (dot) / Smetana', 'Dagre / ELK / TALA', '人工画布 + 辅助对齐'],
+            ['实测大仓能力', { text: 'calcom/cal.com 7,712 文件 -> 33 模块 / 75 边 / 7 层 · 196ms ELK', strong: true }, '依赖 Graphviz 按文件渲染', 'Dagre / ELK / TALA 按脚本渲染', '人工画布 + 辅助对齐'],
             ['源码路径证据', { text: '强制绑定 sourcePaths 与文件行号', strong: true }, '需手工写超链接注释', '需手工维护链接', '手工关联仓库链接'],
             ['分层交互过滤', { text: 'L0–L9 单层及逗号组合 + 一跳上下文', strong: true }, '需拆分成多个 .puml 文件', '需在 DSL 里编写多份 layers', '支持 C4 层级下钻'],
-            ['健康度与平替分析', { text: '热点定位、实测/≈ 区分、AI 迁移 Prompt', strong: true }, '无', '无', '仅状态标签'],
+            ['依赖漏洞降噪', { text: '过滤 66% 误报：5,025 依赖 -> 710 OSV -> 9 公网可达 P0', strong: true }, '无', '无', '无'],
             ['本地运行环境', { text: '仅需 Node.js 20+，输出单文件 HTML', strong: true }, '需 Java + Graphviz 或远端服务', 'Go 单二进制 CLI / SVG', '依赖浏览器 SaaS 平台'],
-            ['数据隐私边界', { text: '100% 本地构建，零上传外链', strong: true }, '本地或自建/公共渲染服务', '本地 CLI 或云端渲染', 'SaaS 云端托管'],
-            ['开源协议与价格', { text: 'MIT 开源免费', strong: true }, 'GPL / EPL / MIT 变体', 'MPL-2.0（TALA 引擎收费）', '按席位付费 SaaS']
+            ['数据隐私边界', { text: '零源码上传 · 100% 本地构建', strong: true }, '本地或自建/公共渲染服务', '本地 CLI 或云端渲染', 'SaaS 云端托管'],
+            ['Open-Core 定价', { text: '$0 MIT 本地永久免费 · Pro $49 一年通行证 / $9 月付', strong: true }, 'GPL / EPL / MIT 变体', 'MPL-2.0（TALA 引擎收费）', '按席位付费 SaaS']
           ]
         }
       },
       {
         id: 'differences',
-        heading: '各自最擅长的工程场景',
+        heading: '按明确工程场景分流选型',
         paragraphs: [
-          '选型的关键不是“谁取代谁”，而是匹配研发阶段的真实输入：'
+          '选型的关键是匹配研发阶段的真实输入与交付约束：'
         ],
         bullets: [
-          'PlantUML / C4-PlantUML：适合已在 CI 文档流水线里沉淀大量 `.puml` 时序图、类图与组件图的团队。',
-          'D2：适合工程师手写清晰的系统设计草图，语法比传统 UML 更现代简洁。',
-          'IcePanel：适合跨团队长期在浏览器里共同维护标准 C4 架构资产的企业组织。',
-          'ArchRay：适合接手陌生仓库、评审复杂 Monorepo、排查技术债热点或需要向内网/客户安全交付单文件交互架构图的工程团队。'
+          '需要在 CI 文档流水线维护 .puml 时序图、类图与组件图 -> 直接选 PlantUML。',
+          '需要工程师手写清晰现代的声明式系统草图 -> 直接选 D2。',
+          '需要跨团队长期在云端共同维护标准 C4 模型资产 -> 直接选 IcePanel。',
+          '需要在 PR 中写几行小流程图或零源码前期画草图 -> 直接选 Mermaid 或 Excalidraw。',
+          '需要从真实源码取证出图（calcom/cal.com 7,712 个跟踪文件 -> 33 模块 / 75 边 / 7 层，196ms 确定性 ELK 本地布局）、零源码上传离线单文件 HTML、过滤 66% 依赖误报（5,025 依赖 -> 710 原始 OSV 命中 -> 9 条公网可达 P0）与 Open-Core 透明定价（$0 MIT 本地永久免费，Pro $49 一年通行证 / $9 月付）-> 直接选 ArchRay。'
         ]
       },
       {

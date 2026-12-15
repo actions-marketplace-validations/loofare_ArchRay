@@ -319,7 +319,7 @@ for (const file of htmlFiles) {
   if (h1Count !== 1) fail(`${rel}: expected 1 <h1>, got ${h1Count}`);
 
   // Check raw markdown backticks in guide text nodes (outside <pre>/<code>)
-  if (rel.startsWith('guides/') || rel.startsWith('compare/') || rel.startsWith('changelog/') || rel.startsWith('zh/guides/') || rel.startsWith('zh/compare/') || rel.startsWith('zh/changelog/')) {
+  if (/^(?:(?:zh|ja|ko|de|es)\/)?(?:guides|compare|changelog)\//.test(rel)) {
     const noPre = headAndBodyNoScripts.replace(/<pre\b[^>]*>[\s\S]*?<\/pre>/gi, '');
     if (/`/.test(noPre)) {
       fail(`${rel}: contains raw markdown backticks outside <pre>`);

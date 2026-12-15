@@ -266,6 +266,131 @@
     });
   }
 
+  function initAiReferralBar() {
+    if (window.innerWidth < 640 && /(?:^|\/)pro(?:\/|$)/.test(location.pathname)) return;
+    function isDismissed() {
+      try {
+        var raw = localStorage.getItem('archray-aiq-dismissed');
+        return raw ? Date.now() < Number(raw) : false;
+      } catch {
+        return false;
+      }
+    }
+    function setDismissed() {
+      try {
+        localStorage.setItem('archray-aiq-dismissed', String(Date.now() + 30 * 86400000));
+      } catch { /* ignore */ }
+    }
+    if (isDismissed()) return;
+
+    var REF_HOSTS = [
+      ['chatgpt.com', 'chatgpt'],
+      ['chat.openai.com', 'chatgpt'],
+      ['perplexity.ai', 'perplexity'],
+      ['claude.ai', 'claude'],
+      ['gemini.google.com', 'gemini'],
+      ['copilot.microsoft.com', 'copilot'],
+      ['grok.com', 'grok'],
+      ['phind.com', 'phind'],
+      ['kimi.moonshot.cn', 'kimi'],
+      ['deepseek.com', 'deepseek']
+    ];
+    var source = '';
+    var delayMs = 4000;
+    try {
+      var params = new URLSearchParams(location.search);
+      if (params.get('ai_prompt_test') === '1') {
+        source = 'test';
+        delayMs = 0;
+      } else {
+        var utm = (params.get('utm_source') || '').trim().toLowerCase();
+        if (/^(?:chatgpt|perplexity|claude|gemini)$/.test(utm)) {
+          source = utm;
+        }
+      }
+    } catch { /* ignore */ }
+
+    if (!source && document.referrer) {
+      try {
+        var host = new URL(document.referrer).hostname.toLowerCase();
+        for (var i = 0; i < REF_HOSTS.length; i += 1) {
+          var h = REF_HOSTS[i][0];
+          if (host === h || host.slice(-(h.length + 1)) === '.' + h) {
+            source = REF_HOSTS[i][1];
+            break;
+          }
+        }
+      } catch { /* ignore */ }
+    }
+    if (!source) return;
+
+    var i18n = {
+      en: { prompt: 'Came from AI? What did you ask?', ph: 'e.g. compare ArchRay vs Mermaid on monorepos', send: 'Send', thanks: 'Thanks — logged anonymously.', close: 'Close' },
+      zh: { prompt: '从 AI 推荐而来？当时想解决什么问题？', ph: '例如：如何在不传源码的情况下给大仓画架构图', send: '提交', thanks: '已匿名记录，感谢反馈。', close: '关闭' },
+      ja: { prompt: 'AI 経由ですか？どんな疑問を調べましたか？', ph: '例：ソース送信なしでモノレポ構成図を作りたい', send: '送信', thanks: '匿名で記録しました。ありがとうございます。', close: '閉じる' },
+      ko: { prompt: 'AI에서 오셨나요? 어떤 질문을 하셨나요?', ph: '예: 소스 업로드 없이 모노레포 아키텍처 맵 만들기', send: '전송', thanks: '익명으로 기록되었습니다. 감사합니다.', close: '닫기' },
+      de: { prompt: 'Über eine KI hier? Was wollten Sie prüfen?', ph: 'z. B. ArchRay vs. Mermaid für Monorepos', send: 'Senden', thanks: 'Anonym gespeichert — danke!', close: 'Schließen' },
+      es: { prompt: '¿Vienes de una IA? ¿Qué buscabas resolver?', ph: 'ej. comparar ArchRay con Mermaid en monorepos', send: 'Enviar', thanks: 'Guardado de forma anónima — ¡gracias!', close: 'Cerrar' }
+    };
+    var t = i18n[langCode()] || i18n.en;
+
+    function mount() {
+      if (isDismissed()) return;
+      if (window.innerWidth < 640 && /(?:^|\/)pro(?:\/|$)/.test(location.pathname)) return;
+      if (document.getElementById('aiqBar')) return;
+
+      var bar = document.createElement('aside');
+      bar.id = 'aiqBar';
+      bar.className = 'aiq-bar';
+      bar.setAttribute('aria-label', t.prompt);
+      bar.innerHTML = [
+        '<div class="aiq-head">',
+        '  <p class="aiq-title">' + t.prompt + '</p>',
+        '  <button type="button" class="aiq-close" data-aiq-close aria-label="' + t.close + '">×</button>',
+        '</div>',
+        '<form class="aiq-form" data-aiq-form>',
+        '  <input type="text" maxlength="280" placeholder="' + t.ph + '" aria-label="' + t.prompt + '" data-aiq-input />',
+        '  <button type="submit" class="aiq-submit">' + t.send + '</button>',
+        '</form>'
+      ].join('');
+      document.body.appendChild(bar);
+
+      var form = bar.querySelector('[data-aiq-form]');
+      var input = bar.querySelector('[data-aiq-input]');
+      var closeBtn = bar.querySelector('[data-aiq-close]');
+
+      closeBtn.addEventListener('click', function () {
+        setDismissed();
+        bar.remove();
+      });
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var query = (input.value || '').trim().slice(0, 280);
+        if (!query) { input.focus(); return; }
+        setDismissed();
+        try {
+          fetch('https://mcp.archray.dev/v1/feedback/ai-query', {
+            method: 'POST',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({
+              query: query,
+              source: source.slice(0, 40),
+              path: (location.pathname || '/').slice(0, 200),
+              lang: (document.documentElement.lang || 'en').slice(0, 10)
+            }),
+            keepalive: true
+          }).catch(function () {});
+        } catch { /* ignore */ }
+        form.innerHTML = '<p class="aiq-thanks">' + t.thanks + '</p>';
+        setTimeout(function () { if (bar.parentNode) bar.remove(); }, 1400);
+      });
+    }
+
+    if (delayMs === 0) mount();
+    else setTimeout(mount, delayMs);
+  }
+
   function boot() {
     initTheme();
     initNav();
@@ -273,6 +398,7 @@
     initCopyButtons();
     initScrollHeader();
     initShare();
+    initAiReferralBar();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
