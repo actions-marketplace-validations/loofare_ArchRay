@@ -45,6 +45,10 @@ function normalizePath(pathname, search) {
     nextPath = '/compare/mermaid-structurizr-eraser/';
   } else if (nextPath === '/zh/compare' || nextPath === '/zh/compare/') {
     nextPath = '/zh/compare/mermaid-structurizr-eraser/';
+  } else if (nextPath === '/pricing' || nextPath === '/pricing/') {
+    nextPath = '/pro/';
+  } else if (/^\/(zh|ja|ko|de|es)\/pricing\/?$/.test(nextPath)) {
+    nextPath = `/${nextPath.slice(1, 3)}/pro/`;
   } else if (nextPath === '/zh/demo' || nextPath === '/zh/demo/') {
     nextPath = '/demo';
     const params = new URLSearchParams(search);

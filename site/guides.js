@@ -267,6 +267,81 @@
   }
 
   function initAiReferralBar() {
+    var REF_HOSTS = [
+      ['chatgpt.com', 'chatgpt'],
+      ['chat.openai.com', 'chatgpt'],
+      ['openai.com', 'chatgpt'],
+      ['openai', 'chatgpt'],
+      ['perplexity.ai', 'perplexity'],
+      ['claude.ai', 'claude'],
+      ['gemini.google.com', 'gemini'],
+      ['copilot.microsoft.com', 'copilot'],
+      ['copilot.com', 'copilot'],
+      ['grok.com', 'grok'],
+      ['phind.com', 'phind'],
+      ['kimi.moonshot.cn', 'kimi'],
+      ['deepseek.com', 'deepseek'],
+      ['yuanbao.tencent.com', 'yuanbao'],
+      ['doubao.com', 'doubao'],
+      ['metaso.cn', 'metaso']
+    ];
+    function matchAiHost(raw) {
+      var val = (raw || '').trim().toLowerCase().replace(/^www\./, '');
+      if (!val) return '';
+      if (val.indexOf('://') !== -1) {
+        try { val = new URL(val).hostname.toLowerCase().replace(/^www\./, ''); } catch { return ''; }
+      }
+      for (var i = 0; i < REF_HOSTS.length; i += 1) {
+        var h = REF_HOSTS[i][0];
+        var label = REF_HOSTS[i][1];
+        if (val === label || val === h || (val.length > h.length && val.slice(-(h.length + 1)) === '.' + h)) {
+          return label;
+        }
+      }
+      return '';
+    }
+
+    var source = '';
+    var rawUtm = '';
+    var delayMs = 4000;
+    try {
+      var params = new URLSearchParams(location.search);
+      rawUtm = (params.get('utm_source') || '').trim();
+      if (params.get('ai_prompt_test') === '1') {
+        source = 'test';
+        delayMs = 0;
+      } else {
+        source = matchAiHost(rawUtm);
+      }
+    } catch { /* ignore */ }
+
+    var selfHost = (location.hostname || '').toLowerCase().replace(/^www\./, '');
+    var hasExternalRef = false;
+    if (document.referrer) {
+      try {
+        var refHost = new URL(document.referrer).hostname.toLowerCase().replace(/^www\./, '');
+        hasExternalRef = Boolean(refHost && refHost !== selfHost);
+      } catch { /* ignore */ }
+    }
+    if (!source && hasExternalRef) {
+      source = matchAiHost(document.referrer);
+    }
+
+    // Persist first non-direct external touch across sessions before dismissal/viewport guards.
+    if (source !== 'test' && (rawUtm || hasExternalRef)) {
+      try {
+        if (!localStorage.getItem('archray_first_touch')) {
+          localStorage.setItem('archray_first_touch', JSON.stringify({
+            source: source || 'other',
+            utm_source: rawUtm,
+            referrer: hasExternalRef ? document.referrer : '',
+            landing: location.pathname || '/',
+            ts: Date.now()
+          }));
+        }
+      } catch { /* ignore */ }
+    }
+
     if (window.innerWidth < 640 && /(?:^|\/)pro(?:\/|$)/.test(location.pathname)) return;
     function isDismissed() {
       try {
@@ -282,46 +357,6 @@
       } catch { /* ignore */ }
     }
     if (isDismissed()) return;
-
-    var REF_HOSTS = [
-      ['chatgpt.com', 'chatgpt'],
-      ['chat.openai.com', 'chatgpt'],
-      ['perplexity.ai', 'perplexity'],
-      ['claude.ai', 'claude'],
-      ['gemini.google.com', 'gemini'],
-      ['copilot.microsoft.com', 'copilot'],
-      ['grok.com', 'grok'],
-      ['phind.com', 'phind'],
-      ['kimi.moonshot.cn', 'kimi'],
-      ['deepseek.com', 'deepseek']
-    ];
-    var source = '';
-    var delayMs = 4000;
-    try {
-      var params = new URLSearchParams(location.search);
-      if (params.get('ai_prompt_test') === '1') {
-        source = 'test';
-        delayMs = 0;
-      } else {
-        var utm = (params.get('utm_source') || '').trim().toLowerCase();
-        if (/^(?:chatgpt|perplexity|claude|gemini)$/.test(utm)) {
-          source = utm;
-        }
-      }
-    } catch { /* ignore */ }
-
-    if (!source && document.referrer) {
-      try {
-        var host = new URL(document.referrer).hostname.toLowerCase();
-        for (var i = 0; i < REF_HOSTS.length; i += 1) {
-          var h = REF_HOSTS[i][0];
-          if (host === h || host.slice(-(h.length + 1)) === '.' + h) {
-            source = REF_HOSTS[i][1];
-            break;
-          }
-        }
-      } catch { /* ignore */ }
-    }
     if (!source) return;
 
     var i18n = {
