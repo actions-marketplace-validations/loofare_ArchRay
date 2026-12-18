@@ -10,6 +10,19 @@
 /compare/ /compare/mermaid-structurizr-eraser/ 301
 /zh/compare /zh/compare/mermaid-structurizr-eraser/ 301
 /zh/compare/ /zh/compare/mermaid-structurizr-eraser/ 301
+# Standard /pricing alias for the /pro/ pricing & pass pages (all 6 locales).
+/pricing /pro/ 301
+/pricing/ /pro/ 301
+/zh/pricing /zh/pro/ 301
+/zh/pricing/ /zh/pro/ 301
+/ja/pricing /ja/pro/ 301
+/ja/pricing/ /ja/pro/ 301
+/ko/pricing /ko/pro/ 301
+/ko/pricing/ /ko/pro/ 301
+/de/pricing /de/pro/ 301
+/de/pricing/ /de/pro/ 301
+/es/pricing /es/pro/ 301
+/es/pricing/ /es/pro/ 301
 # There is no Chinese demo page; the sandbox is language-agnostic via ?locale=zh-CN.
 /zh/demo /demo?locale=zh-CN 301
 /zh/demo/ /demo?locale=zh-CN 301
